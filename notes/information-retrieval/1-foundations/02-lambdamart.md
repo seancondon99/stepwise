@@ -111,7 +111,7 @@ F_m(x) & = F_{m-1}(x) + \eta \sum_l \gamma_{lm}\, \mathbf{1}[x \in R_{lm}] || ||
 
 ## Takeaways
 
-- **The lambda trick:** specify the gradient, not the cost. Works for any metric $Z$ you can compute a swap delta for.
+- **The lambda trick:** write down the gradient directly; the cost function is never needed. Works for any metric $Z$ you can compute a swap delta for.
 - **RankNet = logistic loss on score gaps** $s_i - s_j$, trained on pairs.
 - **Speed:** the factorization makes backprops $O(n)$ per query; the $\lambda_{ij}$ are still $O(n^2)$ scalars. For NDCG@k, pairs with both docs below rank $k$ have $\Delta = 0$ and can be skipped.
 - **LambdaMART = LambdaRank's gradients + MART's trees** (Newton-step leaves). Won the 2010 Yahoo! LTR Challenge; it's `lambdarank` in LightGBM and `rank:ndcg` in XGBoost.

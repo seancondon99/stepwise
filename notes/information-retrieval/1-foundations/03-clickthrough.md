@@ -2,7 +2,7 @@
 
 **Joachims et al. — Accurately Interpreting Clickthrough Data as Implicit Feedback** · *SIGIR 2005*
 
-> **Why read it:** Clicks are relative, not absolute.
+> **Why read it:** Turning clicks into pairwise preferences.
 
 **Companion reading:**
 
@@ -114,7 +114,7 @@ P(\text{click the more relevant link} \mid \text{it's at rank } 2) & = 2 / 7 || 
 
 ## Takeaways
 
-- **Clicks are informative but biased:** use them as **relative** preferences, never as absolute labels.
+- **Clicks are informative but biased:** use them as **relative** preferences between docs the user saw.
 - **Trust bias:** position changes clicks even when relevance doesn't. **Quality bias:** what's clicked depends on what else was shown.
 - **"Click > Skip Above"** pairs agree with human judges ~81–83% of the time, close to judge-vs-judge agreement (89.5%), and hold up on degraded rankings.
 - **Pairwise output fits pairwise learners:** RankSVM, RankNet / LambdaMART ([#2](02-lambdamart.md)).

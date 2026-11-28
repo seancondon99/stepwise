@@ -26,6 +26,14 @@
             "path": "information-retrieval/1-foundations/04-unbiased-ltr"
           },
           {
+            "title": "Counterfactual LTR Framework (to read)",
+            "path": "information-retrieval/1-foundations/04a-counterfactual-ltr-framework"
+          },
+          {
+            "title": "Unbiased LambdaMART (to read)",
+            "path": "information-retrieval/1-foundations/04b-unbiased-lambdamart"
+          },
+          {
             "num": 5,
             "title": "Interleaved Search Evaluation",
             "path": "information-retrieval/1-foundations/05-interleaving"

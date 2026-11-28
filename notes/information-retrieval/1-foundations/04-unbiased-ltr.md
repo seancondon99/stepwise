@@ -127,10 +127,10 @@ c_y = 1 & \Leftrightarrow e_y = 1 \,\wedge\, r_y = 1 || || [!ASSUMPTION] noise-f
 
 ## Takeaways
 
-- **Clicks are a sample, not a census:** reweight each click by $1/p$ of it being seen, and the training objective becomes unbiased.
+- **Reweighting:** each click counts $1/p$ times, where $p$ is the chance its position was seen. The training objective is then unbiased.
 - **Only clicks are needed:** for a loss that sums over relevant docs, non-clicks never have to be labeled as negatives.
 - **Click models become propensity estimators:** a per-position $p_r$, shared across queries, so tail queries work.
-- **Observational, not interventional:** the system can stay deterministic; the propensities come from user behavior.
+- **No randomization while serving:** the propensities come from user behavior, so the system can keep showing its best ranking.
 
 ## Open questions
 
