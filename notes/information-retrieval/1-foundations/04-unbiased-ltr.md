@@ -134,8 +134,25 @@ Real clicks are noisy. Users click an examined relevant result with probability 
 & = \mathbb{E}\Big[ \sum_y \delta_y\, \big( \epsilon_+ r_y + \epsilon_- (1 - r_y) \big) \Big] || || plug in the noise model
 & = (\epsilon_+ - \epsilon_-)\; \mathbb{E}\Big[ \sum_y \delta_y\, r_y \Big] || || [!INTUITION] noise cancels :: $\sum_y \delta_y = 0$: both rankings use the same positions $1 \dots n$. Noisy clicks land on docs regardless of relevance, so they add the same amount to every ranking's estimate.
 & = (\epsilon_+ - \epsilon_-)\, \big( R(S_1) - R(S_2) \big) || || $\epsilon_+ - \epsilon_- > 0$ only rescales
-\arg\min_S\ \mathbb{E}\big[\hat R_{\text{IPS}}(S)\big] & = \arg\min_S\ R(S) || 6 || [!NOTE] biased but consistent :: With noise, $\mathbb{E}[\hat R_{\text{IPS}}(S)] \neq R(S)$. The bias preserves the order of systems, so with enough data ERM still finds the best ranker.
+\arg\min_S\ \mathbb{E}\big[\hat R_{\text{IPS}}(S)\big] & = \arg\min_S\ R(S) || 6 || [!NOTE] still consistent :: With noise, $\mathbb{E}[\hat R_{\text{IPS}}(S)] \neq R(S)$. The bias preserves the order of systems, so with enough data ERM still finds the best ranker.
 ```
+
+---
+
+## Other biases and propensity models
+
+The position-based model is about the simplest propensity model possible. The paper sketches how to extend it (section 5.4):
+
+| bias | what changes in the propensity model |
+|---|---|
+| **trust bias** ([Joachims 2005](03-clickthrough.md)) | clicking after examination also depends on rank: $P(c = 1 \mid r, e = 1, \mathrm{rank}(y \mid \bar{\mathbf{y}}))$. The authors say they tried this; details omitted |
+| **saliency** (attractive or eye-catching results) | replace the per-rank $p_r$ with a regression function of the result |
+| **context** (cascade and other click models) | any click model works if it can give the probability that a **clicked** doc was observed, computed after the fact |
+
+> [!INTUITION]
+> **A propensity model needs much less than a full click model.** It only has to produce propensities for the clicked (observed and relevant) docs. It can also condition on everything revealed in that session, such as the other clicks, so relevance never has to be inferred as a hidden variable.
+
+The same framework also covers explicit feedback, e.g. star ratings, where the propensity is the chance a user chose to rate an item. There, which ratings were revealed ($o_i$) is fully known.
 
 ---
 
@@ -149,7 +166,7 @@ Real clicks are noisy. Users click an examined relevant result with probability 
 
 ## Open questions
 
-- Position-only examination ignores **trust bias** (clicks depend on rank even after examination) and **context** (a relevant doc above reduces attention below). Can the propensity model capture those?
+- The paper only sketches the trust-bias, saliency and context extensions. How much do they change the learned ranker in practice?
 - How do you plug this weighting into LambdaMART ([#2](02-lambdamart.md))?
 
 ---
