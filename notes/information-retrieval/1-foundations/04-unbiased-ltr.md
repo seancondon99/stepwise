@@ -119,8 +119,22 @@ Where do $o_i$ and $Q$ come from in a click log?
 ```derivation
 P(c_y = 1) & = P(e_y = 1) \cdot P(c_y = 1 \mid e_y = 1, r_y) || || doc $y$: examined × clicked-if-examined
 P(e_y = 1) & = p_{\mathrm{rank}(y \mid \bar{\mathbf{y}})} || || [!ASSUMPTION] position only :: Examination depends only on rank: one number $p_r$ per position, as in the [eye-tracking study](03-clickthrough.md).
-c_y = 1 & \Leftrightarrow e_y = 1 \,\wedge\, r_y = 1 || || [!ASSUMPTION] noise-free clicks :: Users click if and only if they examined the result and it's relevant.
+c_y = 1 & \Leftrightarrow e_y = 1 \,\wedge\, r_y = 1 || || [!ASSUMPTION] noise-free clicks :: Users click if and only if they examined the result and it's relevant. Relaxed in the next section.
 \Rightarrow\ Q(o_y = 1 \mid \cdot) & = p_{\mathrm{rank}(y \mid \bar{\mathbf{y}})} || || examined = observed; plug into (4) to get the boxed risk (5)
+```
+
+---
+
+## Click noise
+
+Real clicks are noisy. Users click an examined relevant result with probability $\epsilon_+$ and an examined irrelevant one with probability $\epsilon_-$, where $1 \geq \epsilon_+ > \epsilon_- \geq 0$. Equivalently, users still click deterministically, but on a noise-corrupted relevance $\tilde r$. Examination works as before, and a click still means the result was observed.
+
+```derivation
+\mathbb{E}\big[\hat R(S_1) - \hat R(S_2)\big] & = \mathbb{E}\Big[ \sum_y \delta_y\, P(c_y = 1 \mid o_y = 1, r_y) \Big] || || $\delta_y$ = rank of $y$ under $S_1$ minus under $S_2$; the propensities cancel
+& = \mathbb{E}\Big[ \sum_y \delta_y\, \big( \epsilon_+ r_y + \epsilon_- (1 - r_y) \big) \Big] || || plug in the noise model
+& = (\epsilon_+ - \epsilon_-)\; \mathbb{E}\Big[ \sum_y \delta_y\, r_y \Big] || || [!INTUITION] noise cancels :: $\sum_y \delta_y = 0$: both rankings use the same positions $1 \dots n$. Noisy clicks land on docs regardless of relevance, so they add the same amount to every ranking's estimate.
+& = (\epsilon_+ - \epsilon_-)\, \big( R(S_1) - R(S_2) \big) || || $\epsilon_+ - \epsilon_- > 0$ only rescales
+\arg\min_S\ \mathbb{E}\big[\hat R_{\text{IPS}}(S)\big] & = \arg\min_S\ R(S) || 6 || [!NOTE] biased but consistent :: With noise, $\mathbb{E}[\hat R_{\text{IPS}}(S)] \neq R(S)$. The bias preserves the order of systems, so with enough data ERM still finds the best ranker.
 ```
 
 ---
@@ -130,6 +144,7 @@ c_y = 1 & \Leftrightarrow e_y = 1 \,\wedge\, r_y = 1 || || [!ASSUMPTION] noise-f
 - **Reweighting:** each click counts $1/p$ times, where $p$ is the chance its position was seen. The training objective is then unbiased.
 - **Only clicks are needed:** for a loss that sums over relevant docs, non-clicks never have to be labeled as negatives.
 - **Click models become propensity estimators:** a per-position $p_r$, shared across queries, so tail queries work.
+- **Click noise:** it biases the estimate, but every ranking is shifted by the same amount, so the best ranker stays the same.
 - **No randomization while serving:** the propensities come from user behavior, so the system can keep showing its best ranking.
 
 ## Open questions
@@ -166,5 +181,12 @@ A click at a rank with p = 0.01 counts 100 times, so a handful of lucky deep cli
 <summary>How is this different from fitting a click model to get relevance labels?</summary>
 
 A click model estimates a relevance number per (query, doc) pair, which needs that pair to be shown many times. Here the click model only provides a per-position propensity, shared by every query, and the ranker learns from features. So one impression of a tail query is still a usable training example.
+
+</details>
+
+<details class="q">
+<summary>Why doesn't click noise change which ranker IPS picks?</summary>
+
+Random clicks on irrelevant docs hit docs regardless of relevance. Moving docs around doesn't change the total of their ranks, so these clicks add the same amount to every ranking's score. What's left is the signal from relevant docs, scaled down by ε₊ − ε₋, which shrinks the differences between rankers without reordering them.
 
 </details>
