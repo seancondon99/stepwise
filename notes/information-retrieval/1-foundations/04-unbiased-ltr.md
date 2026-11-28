@@ -119,72 +119,9 @@ Where do $o_i$ and $Q$ come from in a click log?
 ```derivation
 P(c_y = 1) & = P(e_y = 1) \cdot P(c_y = 1 \mid e_y = 1, r_y) || || doc $y$: examined × clicked-if-examined
 P(e_y = 1) & = p_{\mathrm{rank}(y \mid \bar{\mathbf{y}})} || || [!ASSUMPTION] position only :: Examination depends only on rank: one number $p_r$ per position, as in the [eye-tracking study](03-clickthrough.md).
-c_y = 1 & \Leftrightarrow e_y = 1 \,\wedge\, r_y = 1 || || [!ASSUMPTION] noise-free clicks :: Users click if and only if they examined the result and it's relevant. Relaxed below.
+c_y = 1 & \Leftrightarrow e_y = 1 \,\wedge\, r_y = 1 || || [!ASSUMPTION] noise-free clicks :: Users click if and only if they examined the result and it's relevant.
 \Rightarrow\ Q(o_y = 1 \mid \cdot) & = p_{\mathrm{rank}(y \mid \bar{\mathbf{y}})} || || examined = observed; plug into (4) to get the boxed risk (5)
 ```
-
----
-
-## Click noise
-
-Relax noise-free clicks: users click relevant results with probability $\epsilon_+$, irrelevant ones with $\epsilon_-$, where $1 \geq \epsilon_+ > \epsilon_- \geq 0$.
-
-```derivation
-\mathbb{E}\big[\hat R(S_1) - \hat R(S_2)\big] & = \mathbb{E}\Big[ \sum_y \delta_y\, P(c_y = 1 \mid o_y = 1, r_y) \Big] || || $\delta_y$ = rank of $y$ under $S_1$ minus under $S_2$; the propensities cancel
-& = \mathbb{E}\Big[ \sum_y \delta_y\, \big( \epsilon_+ r_y + \epsilon_- (1 - r_y) \big) \Big] || || plug in the noise model
-& = (\epsilon_+ - \epsilon_-)\; \mathbb{E}\Big[ \sum_y \delta_y\, r_y \Big] || || [!INTUITION] noise cancels :: $\sum_y \delta_y = 0$: both rankings use the same positions $1 \dots n$, so the noisy clicks, spread over all docs, add the same amount to every ranking.
-& = (\epsilon_+ - \epsilon_-)\, \big( R(S_1) - R(S_2) \big) || || $\epsilon_+ - \epsilon_- > 0$ only rescales
-\arg\min_S\ \mathbb{E}\big[\hat R_{\text{IPS}}(S)\big] & = \arg\min_S\ R(S) || 6 || biased estimate, same winner
-```
-
----
-
-## Estimating the propensities
-
-```derivation
-\mathrm{CTR}(y' \text{ at rank } k) & = p_k \cdot P(c = 1 \mid e = 1) || || $y'$: the doc normally at landmark rank $k$
-\mathrm{CTR}(y' \text{ swapped to rank } r) & = p_r \cdot P(c = 1 \mid e = 1) || || same doc: second factor unchanged
-\Rightarrow\ \frac{\mathrm{CTR}(\text{rank } r)}{\mathrm{CTR}(\text{rank } k)} & = \frac{p_r}{p_k} || || [!INTUITION] only ratios matter :: Scaling every $p_r$ by the same constant doesn't change which ranker the IPS risk prefers, so relative propensities are enough.
-```
-
-<figure>
-  <img src="figures/ulr-swap.svg" alt="Swap experiment: the top doc moved to rank 4; the ratio of its click-through rates estimates p4 over p1">
-  <figcaption>Much cheaper than randomizing the whole ranking, and only needed on a small slice of traffic. The training clicks themselves need no intervention.</figcaption>
-</figure>
-
----
-
-## Propensity SVM-Rank
-
-Each click $j$ (query $x_j$, clicked doc $y_j$, propensity $q_j$) is one training example. $Y_j$ is the candidate set (a few hundred docs from a first-stage ranker).
-
-```derivation
-\hat w & = \arg\min_{w,\, \xi}\ \tfrac12 \lVert w \rVert^2 + \frac{C}{n} \sum_{j=1}^{n} \frac{1}{q_j} \sum_{y \in Y_j} \xi_{jy} || || [!INTUITION] clicked beats everything :: Each click says "this doc should beat every other candidate", weighted by $1/q_j$. Non-clicked docs aren't labeled irrelevant; they're just what the clicked doc should outrank.
-\text{s.t.} & \quad s_{y_j} - s_y \geq 1 - \xi_{jy}, \quad \xi_{jy} \geq 0 || || $s_y = w \cdot \phi(x_j, y)$, for all $y \in Y_j \setminus \{y_j\}$
-\mathrm{rank}(y_j) - 1 & = \sum_{y \neq y_j} \mathbb{1}[s_y > s_{y_j}] \leq \sum_{y \neq y_j} \xi_{jy} || || slacks bound the rank, so this minimizes a bound on (5); [hinge loss](../../classical-ml/04-svm.md)
-\hat R_{\text{CIPS}}(S) & = \frac{1}{n} \sum_{i} \sum_{y :\, c_i(y) = 1} \frac{\mathrm{rank}(y \mid S(x_i))}{\max\{\tau,\ p_{\mathrm{rank}(y \mid \bar{\mathbf{y}}_i)}\}} || || [!PROBLEM] variance :: Tiny propensities mean huge weights: a few lucky deep clicks dominate. **Clipping** at $\tau$ trades a little bias for less variance. $\tau = 1$ is the naive method.
-```
-
-**Naive SVM-Rank** = the same with every $q_j = 1$: it ignores position bias.
-
----
-
-## Results
-
-**Synthetic:** Yahoo! LTR Challenge (set 1), ratings 3–4 = relevant. Clicks are simulated on rankings from a weak "production" ranker, with $p_r = (1/r)^\eta$. Default $\eta = 1$, $\epsilon_+ = 1$, $\epsilon_- = 0.1$: about 33% of clicks are on irrelevant docs, and rank 10 is examined 10% of the time.
-
-- **More clicks:** Propensity SVM-Rank keeps improving toward the skyline (SVM-Rank on all expert labels, no noise). Naive SVM-Rank is **flat**: its error is bias, which more data doesn't shrink.
-- **Small data:** naive wins at first (IPS has higher variance). Clipping helps there.
-- **Stronger bias** ($\eta$ from 0 to 2): the gap grows. 5× more data helps the propensity version, not naive.
-- **More noise** ($\epsilon_-$ up to 0.3, so 59.8% of clicks are on irrelevant docs): the propensity version stays well ahead.
-- **Wrong propensities** (true $\eta = 1$): **overestimating** small propensities (assumed $\eta < 1$) still beats naive. **Underestimating** them (assumed $\eta$ well above 1) can be worse than naive.
-
-**Real search engine** (scientific articles): 21 days of clicks, propensities from a 7-day swap experiment (landmark $k = 1$, smallest $p_r \approx 0.12$). Online interleaving:
-
-| Propensity SVM-Rank vs. | wins | losses | ties | p |
-|---|:-:|:-:|:-:|:-:|
-| hand-tuned production ranker | 87 | 48 | 83 | 0.001 |
-| Naive SVM-Rank | 95 | 60 | 102 | 0.006 |
 
 ---
 
@@ -192,27 +129,17 @@ Each click $j$ (query $x_j$, clicked doc $y_j$, propensity $q_j$) is one trainin
 
 - **Clicks are a sample, not a census:** reweight each click by $1/p$ of it being seen, and the training objective becomes unbiased.
 - **Only clicks are needed:** for a loss that sums over relevant docs, non-clicks never have to be labeled as negatives.
-- **Bias vs. variance:** naive learning has bias that more data won't fix. IPS has variance that more data (or clipping) will.
 - **Click models become propensity estimators:** a per-position $p_r$, shared across queries, so tail queries work.
-- **Cheap propensities:** swap one result to another rank on a slice of traffic; CTR ratios give $p_r / p_k$.
-- **Robust:** to click noise (same argmin) and to propensities that are too large; not to propensities that are too small.
+- **Observational, not interventional:** the system can stay deterministic; the propensities come from user behavior.
 
 ## Open questions
 
-- Position-only examination ignores **trust bias** (clicks depend on rank even after examination) and **context** (a relevant doc above reduces attention below). The paper says both can be added to the propensity model.
-- Can propensities be estimated without any intervention? (Wang et al. 2018, the companion reading; intervention harvesting from logs of several rankers.)
-- The paper uses an SVM. How do you do this for LambdaMART ([#2](02-lambdamart.md)) or listwise losses?
+- Position-only examination ignores **trust bias** (clicks depend on rank even after examination) and **context** (a relevant doc above reduces attention below). Can the propensity model capture those?
+- How do you plug this weighting into LambdaMART ([#2](02-lambdamart.md))?
 
 ---
 
 ## Good questions
-
-<details class="q">
-<summary>Why doesn't more click data fix naive training?</summary>
-
-Naive training learns "what gets clicked", which mostly means "what was shown at the top". That's bias, and it converges to the wrong answer no matter how much data you add. IPS swaps that bias for variance, which more data does shrink.
-
-</details>
 
 <details class="q">
 <summary>How can IPS learn without any negative examples?</summary>
@@ -222,16 +149,16 @@ The loss is the sum of the ranks where relevant docs land, so only relevant docs
 </details>
 
 <details class="q">
-<summary>What goes wrong when propensities are tiny?</summary>
+<summary>Why only require a nonzero propensity for relevant docs?</summary>
 
-A click at a rank with p = 0.01 counts 100 times, so a handful of lucky deep clicks can dominate training. That's high variance. Clipping the propensity at some floor τ caps the weights, at the cost of a little bias.
+Irrelevant docs add nothing to the loss whether they're seen or not, so it doesn't matter if some are never observed. A relevant doc that can never be seen, though, is missing from every estimate, and no reweighting can bring it back.
 
 </details>
 
 <details class="q">
-<summary>Why is overestimating propensities safer than underestimating them?</summary>
+<summary>What goes wrong when propensities are tiny?</summary>
 
-Overestimating makes the weights smaller, which slides toward the naive method: somewhat biased, but stable. Underestimating blows up the weights on deep clicks, so the learner over-promotes whatever happened to be clicked low in the list.
+A click at a rank with p = 0.01 counts 100 times, so a handful of lucky deep clicks can dominate. The estimate is still unbiased on average, but it has high variance.
 
 </details>
 
@@ -239,12 +166,5 @@ Overestimating makes the weights smaller, which slides toward the naive method: 
 <summary>How is this different from fitting a click model to get relevance labels?</summary>
 
 A click model estimates a relevance number per (query, doc) pair, which needs that pair to be shown many times. Here the click model only provides a per-position propensity, shared by every query, and the ranker learns from features. So one impression of a tail query is still a usable training example.
-
-</details>
-
-<details class="q">
-<summary>Why does the swap experiment identify the propensities?</summary>
-
-The same doc is shown at two positions, so its relevance and its click-if-seen rate don't change. The only thing that changes is how likely it is to be looked at, so the ratio of its click-through rates is the ratio of the examination probabilities.
 
 </details>

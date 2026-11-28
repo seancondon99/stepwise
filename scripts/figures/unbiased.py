@@ -46,34 +46,7 @@ def fig_ips_bars():
                "500 relevant docs at every rank. Raw clicks fall off with rank; weighting each click by one over the examination probability brings every rank back to about 500", EXTRA)
 
 
-# ---------------------------------------------------------------- Fig 2: swap intervention
-def fig_swap():
-    b = []
-    size, step = 26, 34
-
-    def column(x, title, a_rank, ctr_label):
-        out = [text(x, 22, title, "small title", "middle")]
-        for r in range(1, 7):
-            y = 30 + r * step
-            is_a = r == a_rank
-            out.append(f'<rect class="{"cell-a" if is_a else "cell"}" x="{x - 50}" y="{y - size / 2}" width="100" height="{size}" rx="5"/>')
-            out.append(text(x - 58, y + 4.5, str(r), "muted small", "end"))
-            out.append(text(x, y + 4.5, "doc A" if is_a else "", "small cell-a-text" if is_a else "small", "middle"))
-        out.append(text(x, 30 + 7 * step + 4, ctr_label, "small", "middle"))
-        return out
-
-    b += column(150, "normal ranking", 1, "CTR(A) = p₁ · c")
-    b += column(420, "swap rank 1 ↔ rank 4", 4, "CTR(A) = p₄ · c")
-    b.append(text(560, 120, "same doc, same relevance:", "small"))
-    b.append(text(560, 140, "c = P(click | examined)", "small"))
-    b.append(text(560, 160, "doesn't change", "small"))
-    b.append(text(560, 200, "CTR ratio = p₄ / p₁", "title"))
-    return svg(760, 30 + 7 * step + 16, "\n".join(b),
-               "Swap experiment: moving the top doc to rank 4 changes only its examination probability, so the ratio of click-through rates estimates p4 over p1", EXTRA)
-
-
 if __name__ == "__main__":
     write_all(OUT, [
         ("ulr-ips-bars.svg", fig_ips_bars),
-        ("ulr-swap.svg", fig_swap),
     ])
