@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img" aria-label="500 relevant docs at every rank. Raw clicks fall off with rank; weighting each click by one over the examination probability brings every rank back to about 500">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; fill: #1f2328; }
+  .muted { fill: #6b7280; }
+  .small { font-size: 12px; }
+  .title { font-weight: 600; }
+  .axis { stroke: #9ca3af; stroke-width: 1; fill: none; }
+  .grid { stroke: #ececea; stroke-width: 1; fill: none; }
+  .s1 { stroke: #2f6fdb; } .f1 { fill: #2f6fdb; }
+  .s2 { stroke: #d9822b; } .f2 { fill: #d9822b; }
+  .s3 { stroke: #2e9e6a; } .f3 { fill: #2e9e6a; }
+  .s4 { stroke: #b0398f; } .f4 { fill: #b0398f; }
+  .line { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+  .dash { stroke-dasharray: 6 5; }
+  .ref { stroke: #6b7280; stroke-width: 1.25; stroke-dasharray: 4 4; fill: none; }
+  .shade { fill: #d0453a; opacity: 0.08; }
+  .node { fill: #ffffff; stroke: #1f2328; stroke-width: 1.5; }
+  .hidden { fill: #e9effb; }
+  .arrow { stroke: #1f2328; stroke-width: 1.5; fill: none; }
+  .ahead { fill: #1f2328; }
+  .plate { fill: none; stroke: #9ca3af; stroke-width: 1.25; stroke-dasharray: 6 4; }
+  .legend-bg { fill: #fdfdfc; opacity: 0.9; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e6e3; }
+    .muted { fill: #9aa0a8; }
+    .axis { stroke: #6b7280; }
+    .grid { stroke: #2a2e34; }
+    .s1 { stroke: #7aa7ff; } .f1 { fill: #7aa7ff; }
+    .s2 { stroke: #f0a35e; } .f2 { fill: #f0a35e; }
+    .s3 { stroke: #5cc495; } .f3 { fill: #5cc495; }
+    .s4 { stroke: #e07cc4; } .f4 { fill: #e07cc4; }
+    .ref { stroke: #9aa0a8; }
+    .shade { fill: #ff6b5e; opacity: 0.1; }
+    .node { fill: #1d2025; stroke: #e6e6e3; }
+    .hidden { fill: #263450; }
+    .arrow { stroke: #e6e6e3; }
+    .ahead { fill: #e6e6e3; }
+    .legend-bg { fill: #16181c; }
+  }
+
+  .bar1 { fill: #d9822b; } .bar2 { fill: #2f6fdb; }
+  .cell { fill: #ffffff; stroke: #9ca3af; stroke-width: 1.25; }
+  .cell-a { fill: #2f6fdb; stroke: #2f6fdb; stroke-width: 1.25; }
+  .cell-a-text { fill: #ffffff; font-weight: 600; }
+  .eye { fill: #2e9e6a; }
+  @media (prefers-color-scheme: dark) {
+    .bar1 { fill: #f0a35e; } .bar2 { fill: #7aa7ff; }
+    .cell { fill: #1d2025; stroke: #6b7280; }
+    .cell-a { fill: #7aa7ff; stroke: #7aa7ff; }
+    .cell-a-text { fill: #16181c; }
+    .eye { fill: #5cc495; }
+  }
+</style>
+<line class="grid" x1="80" x2="680" y1="254.0" y2="254.0"/>
+<text x="72.0" y="258.0" text-anchor="end" class="muted small">0</text>
+<line class="grid" x1="80" x2="680" y1="188.3" y2="188.3"/>
+<text x="72.0" y="192.3" text-anchor="end" class="muted small">200</text>
+<line class="grid" x1="80" x2="680" y1="122.6" y2="122.6"/>
+<text x="72.0" y="126.6" text-anchor="end" class="muted small">400</text>
+<line class="grid" x1="80" x2="680" y1="56.9" y2="56.9"/>
+<text x="72.0" y="60.9" text-anchor="end" class="muted small">600</text>
+<text x="115.3" y="272.0" text-anchor="middle" class="muted small">1</text>
+<text x="174.1" y="272.0" text-anchor="middle" class="muted small">2</text>
+<text x="232.9" y="272.0" text-anchor="middle" class="muted small">3</text>
+<text x="291.8" y="272.0" text-anchor="middle" class="muted small">4</text>
+<text x="350.6" y="272.0" text-anchor="middle" class="muted small">5</text>
+<text x="409.4" y="272.0" text-anchor="middle" class="muted small">6</text>
+<text x="468.2" y="272.0" text-anchor="middle" class="muted small">7</text>
+<text x="527.1" y="272.0" text-anchor="middle" class="muted small">8</text>
+<text x="585.9" y="272.0" text-anchor="middle" class="muted small">9</text>
+<text x="644.7" y="272.0" text-anchor="middle" class="muted small">10</text>
+<line class="axis" x1="80" x2="680" y1="254" y2="254"/>
+<line class="axis" x1="80" x2="80" y1="24" y2="254"/>
+<text x="380.0" y="294.0" text-anchor="middle" class="muted">rank where the relevant doc was shown</text>
+<text x="36.0" y="139.0" text-anchor="middle" class="muted" transform="rotate(-90 36.0 139.0)">count</text>
+<rect class="bar1" x="94.1" y="89.7" width="20.2" height="164.3" rx="1.5"/>
+<rect class="bar2" x="115.3" y="89.7" width="20.2" height="164.3" rx="1.5"/>
+<rect class="bar1" x="152.9" y="167.3" width="20.2" height="86.7" rx="1.5"/>
+<rect class="bar2" x="174.1" y="80.5" width="20.2" height="173.5" rx="1.5"/>
+<rect class="bar1" x="211.8" y="199.1" width="20.2" height="54.9" rx="1.5"/>
+<rect class="bar2" x="232.9" y="89.4" width="20.2" height="164.6" rx="1.5"/>
+<rect class="bar1" x="270.6" y="213.9" width="20.2" height="40.1" rx="1.5"/>
+<rect class="bar2" x="291.8" y="93.7" width="20.2" height="160.3" rx="1.5"/>
+<rect class="bar1" x="329.4" y="223.4" width="20.2" height="30.6" rx="1.5"/>
+<rect class="bar2" x="350.6" y="101.2" width="20.2" height="152.8" rx="1.5"/>
+<rect class="bar1" x="388.2" y="232.6" width="20.2" height="21.4" rx="1.5"/>
+<rect class="bar2" x="409.4" y="125.9" width="20.2" height="128.1" rx="1.5"/>
+<rect class="bar1" x="447.1" y="230.7" width="20.2" height="23.3" rx="1.5"/>
+<rect class="bar2" x="468.2" y="90.7" width="20.2" height="163.3" rx="1.5"/>
+<rect class="bar1" x="505.9" y="232.0" width="20.2" height="22.0" rx="1.5"/>
+<rect class="bar2" x="527.1" y="77.9" width="20.2" height="176.1" rx="1.5"/>
+<rect class="bar1" x="564.7" y="235.9" width="20.2" height="18.1" rx="1.5"/>
+<rect class="bar2" x="585.9" y="91.4" width="20.2" height="162.6" rx="1.5"/>
+<rect class="bar1" x="623.5" y="237.6" width="20.2" height="16.4" rx="1.5"/>
+<rect class="bar2" x="644.7" y="89.7" width="20.2" height="164.3" rx="1.5"/>
+<line class="ref" x1="80" x2="680" y1="89.7" y2="89.7"/>
+<text x="677.1" y="37.1" text-anchor="end" class="muted small">dashed line = truth: 500 relevant docs at every rank</text>
+<rect class="bar1" x="80" y="308" width="14" height="10" rx="1.5"/>
+<text x="100.0" y="318.0" text-anchor="start" class="small">clicks (naive count)</text>
+<rect class="bar2" x="270" y="308" width="14" height="10" rx="1.5"/>
+<text x="290.0" y="318.0" text-anchor="start" class="small">each click × 1 / pᵣ  (IPS)</text>
+</svg>

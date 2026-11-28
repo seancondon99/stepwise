@@ -64,7 +64,7 @@ w_k & \to w_k - \eta\, \frac{\partial C}{\partial w_k} || || SGD, one pair at a 
 
 ```derivation
 \lambda_{ij} & = \frac{-\sigma}{1 + e^{\sigma (s_i - s_j)}}\, \big| \Delta \mathrm{NDCG}_{ij} \big| || || RankNet $\lambda_{ij}$ × NDCG change from swapping $i$ and $j$
-\big| \Delta \mathrm{NDCG}_{ij} \big| & = \frac{\big| G_i - G_j \big| \cdot \Big| \frac{1}{\log_2 (1 + r_i)} - \frac{1}{\log_2 (1 + r_j)} \Big|}{\mathrm{IDCG}} || || $G = 2^{\ell} - 1$, $r$ = current rank; [!INTUITION] top-heavy :: The discount changes fastest near the top, so pairs involving the top ranks get the biggest lambdas. Needs a sort by the current scores.
+\big| \Delta \mathrm{NDCG}_{ij} \big| & = \frac{\big| G_i - G_j \big| \cdot \Big| \frac{1}{\log_2 (1 + r_i)} - \frac{1}{\log_2 (1 + r_j)} \Big|}{\mathrm{IDCG}} || || [!INTUITION] top-heavy :: $G = 2^{\ell} - 1$ is the gain, $r$ the current rank. The discount changes fastest near the top, so pairs involving the top ranks get the biggest lambdas. Needs a sort by the current scores.
 C & = \sum_{(i, j) \in I} \big| \Delta \mathrm{NDCG}_{ij} \big| \log\big( 1 + e^{-\sigma (s_i - s_j)} \big) || || [!NOTE] the implicit cost :: You only specify the gradient. Treating $|\Delta \mathrm{NDCG}_{ij}|$ as constant, this is the cost it comes from. Shown empirically to find a local optimum of NDCG itself (Donmez et al., 2009).
 ```
 
