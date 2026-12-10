@@ -60,7 +60,7 @@ If the system randomizes what users see, position stops being correlated with re
 |---|---|---|
 | **uniform randomization** | the whole ranking, for some queries | unbiased per-doc relevance; very costly to users |
 | **swap adjacent pairs** (Raman & Joachims) | randomly swap neighbors | the two get ~equal attention, so a click on the lower one is a reliable pairwise preference |
-| **randomized interleaving** | merge two rankers' results (#5) | which of two rankers users prefer |
+| **randomized interleaving** | merge two rankers' results (#7) | which of two rankers users prefer |
 | **dueling bandits** (Yue & Joachims 2009) | serve a randomly perturbed ranker $w + \delta u$, interleaved with the current $w$ | online gradient step: if the perturbation wins, move $w$ toward it |
 | **multileave gradient descent** (Schuth et al. 2016) | many perturbations at once, multileaved | the same, with fewer user interactions |
 | **batch learning from bandit feedback** (Swaminathan & Joachims 2015) | log a stochastic ranker's choices **and their probabilities** | learn offline with IPS, using the logged probabilities |

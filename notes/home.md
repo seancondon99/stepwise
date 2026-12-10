@@ -4,7 +4,7 @@ Notes on papers in machine learning and information retrieval.
 
 Pick a note from the sidebar. There are two sections: **Information Retrieval** and **Classical ML Models**.
 
-The current reading track is **Information Retrieval**: 29 papers in five parts, from classical ranking to agentic retrieval.
+The current reading track is **Information Retrieval**: 33 papers in five parts, from classical ranking to agentic retrieval.
 
 1. **Foundations.** BM25, learning-to-rank, click models, unbiased LTR, online evaluation.
 2. **Neural ranking & representation learning.** Two-tower models, cross-encoders, dense/sparse/late-interaction retrieval, ANN.

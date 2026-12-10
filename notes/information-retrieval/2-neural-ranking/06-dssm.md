@@ -122,7 +122,7 @@ L(\Lambda) & = -\log \prod_{(Q, D^+)} P(D^+ \mid Q) || || maximize the likelihoo
 ## Open questions
 
 - Each text is a bag of letter trigrams, so word order is lost. How much does modeling order help?
-- The negatives are random docs. How much would harder negatives help? ([#8 DPR](08-dpr.md))
+- The negatives are random docs. How much would harder negatives help? ([#12 DPR](08-dpr.md))
 
 ---
 
