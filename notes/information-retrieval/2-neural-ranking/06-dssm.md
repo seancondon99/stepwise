@@ -6,16 +6,16 @@
 
 ---
 
-## The objective
+## From LSA to DSSM
 
-Encode the query and each document into a 128-d vector with a neural net, score by cosine, and train so the clicked document wins a softmax against a few random ones:
+Every model below compares a query and a document as two vectors. Each step changes how those vectors are learned:
 
-$$
-\boxed{\;P(D^+ \mid Q) = \frac{\exp\big(\gamma\, R(Q, D^+)\big)}{\sum_{D' \in \mathbf{D}} \exp\big(\gamma\, R(Q, D')\big)}, \qquad R(Q, D) = \cos(y_Q, y_D)\;}
-$$
-
-- $\mathbf{D}$: the clicked doc $D^+$ plus 4 randomly chosen unclicked docs.
-- $\gamma$: a smoothing factor, tuned on held-out data.
+| step | how query and doc are compared | what it fixed | what was still missing |
+|---|---|---|---|
+| **keyword matching** (TF-IDF, BM25) | shared words | | different words for the same concept never match |
+| **LSA** | cosine in an SVD "concept space" | vocabulary mismatch | trained to explain word co-occurrence, with no notion of relevance |
+| **deep autoencoder** | cosine of a learned bottleneck | nonlinear concepts | trained to reconstruct text; vocabulary cut to ~2k words |
+| **DSSM** | cosine of two neural encoders | trained on clicks to rank; 500k-word vocabulary via word hashing | |
 
 ---
 
