@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 412" width="760" height="412" role="img" aria-label="DSSM: query and documents go through word hashing and tanh layers to 128-d vectors; cosine scores feed a softmax over the clicked doc and four random docs">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; fill: #1f2328; }
+  .muted { fill: #6b7280; }
+  .small { font-size: 12px; }
+  .title { font-weight: 600; }
+  .axis { stroke: #9ca3af; stroke-width: 1; fill: none; }
+  .grid { stroke: #ececea; stroke-width: 1; fill: none; }
+  .s1 { stroke: #2f6fdb; } .f1 { fill: #2f6fdb; }
+  .s2 { stroke: #d9822b; } .f2 { fill: #d9822b; }
+  .s3 { stroke: #2e9e6a; } .f3 { fill: #2e9e6a; }
+  .s4 { stroke: #b0398f; } .f4 { fill: #b0398f; }
+  .line { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+  .dash { stroke-dasharray: 6 5; }
+  .ref { stroke: #6b7280; stroke-width: 1.25; stroke-dasharray: 4 4; fill: none; }
+  .shade { fill: #d0453a; opacity: 0.08; }
+  .node { fill: #ffffff; stroke: #1f2328; stroke-width: 1.5; }
+  .hidden { fill: #e9effb; }
+  .arrow { stroke: #1f2328; stroke-width: 1.5; fill: none; }
+  .ahead { fill: #1f2328; }
+  .plate { fill: none; stroke: #9ca3af; stroke-width: 1.25; stroke-dasharray: 6 4; }
+  .legend-bg { fill: #fdfdfc; opacity: 0.9; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e6e3; }
+    .muted { fill: #9aa0a8; }
+    .axis { stroke: #6b7280; }
+    .grid { stroke: #2a2e34; }
+    .s1 { stroke: #7aa7ff; } .f1 { fill: #7aa7ff; }
+    .s2 { stroke: #f0a35e; } .f2 { fill: #f0a35e; }
+    .s3 { stroke: #5cc495; } .f3 { fill: #5cc495; }
+    .s4 { stroke: #e07cc4; } .f4 { fill: #e07cc4; }
+    .ref { stroke: #9aa0a8; }
+    .shade { fill: #ff6b5e; opacity: 0.1; }
+    .node { fill: #1d2025; stroke: #e6e6e3; }
+    .hidden { fill: #263450; }
+    .arrow { stroke: #e6e6e3; }
+    .ahead { fill: #e6e6e3; }
+    .legend-bg { fill: #16181c; }
+  }
+
+  .blk { fill: #ffffff; stroke: #1f2328; stroke-width: 1.4; }
+  .blk-k { fill: #2f6fdb; fill-opacity: 0.16; stroke: #2f6fdb; stroke-width: 1.4; }
+  .blk-fixed { fill: #ececea; stroke: #6b7280; stroke-width: 1.4; stroke-dasharray: 5 3; }
+  .chip { fill: #e9effb; stroke: #2f6fdb; stroke-width: 1.2; }
+  .chip-shared { fill: #2f6fdb; stroke: #2f6fdb; stroke-width: 1.2; }
+  .chip-shared-text { fill: #ffffff; font-weight: 600; }
+  .bar1 { fill: #2f6fdb; } .bar2 { fill: #d9822b; } .bar3 { fill: #2e9e6a; } .bar4 { fill: #b0398f; }
+  .zero { stroke: #9ca3af; stroke-width: 1; }
+  .soft { fill: #fdf3e8; stroke: #d9822b; stroke-width: 1.4; }
+  @media (prefers-color-scheme: dark) {
+    .blk { fill: #1d2025; stroke: #e6e6e3; }
+    .blk-k { fill: #7aa7ff; stroke: #7aa7ff; }
+    .blk-fixed { fill: #2a2e34; stroke: #9aa0a8; }
+    .chip { fill: #263450; stroke: #7aa7ff; }
+    .chip-shared { fill: #7aa7ff; stroke: #7aa7ff; }
+    .chip-shared-text { fill: #16181c; }
+    .bar1 { fill: #7aa7ff; } .bar2 { fill: #f0a35e; } .bar3 { fill: #5cc495; } .bar4 { fill: #e07cc4; }
+    .zero { stroke: #6b7280; }
+    .soft { fill: #3a2a1a; stroke: #f0a35e; }
+  }
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text x="20.0" y="365.0" text-anchor="start" class="muted small">term vector</text>
+<text x="20.0" y="305.0" text-anchor="start" class="muted small">word hashing (fixed)</text>
+<text x="20.0" y="220.0" text-anchor="start" class="muted small">tanh layers</text>
+<text x="20.0" y="145.0" text-anchor="start" class="muted small">concept vector y</text>
+<rect class="blk" x="175.0" y="346.0" width="150.0" height="28.0" rx="4"/>
+<text x="250.0" y="365.0" text-anchor="middle" class="small">500k</text>
+<rect class="blk-fixed" x="188.0" y="286.0" width="124.0" height="28.0" rx="4"/>
+<text x="250.0" y="305.0" text-anchor="middle" class="small">30k</text>
+<line class="arrow" x1="250.0" y1="345.0" x2="250.0" y2="315.0" marker-end="url(#ah)"/>
+<rect class="blk" x="204.0" y="226.0" width="92.0" height="28.0" rx="4"/>
+<text x="250.0" y="245.0" text-anchor="middle" class="small">300</text>
+<line class="arrow" x1="250.0" y1="285.0" x2="250.0" y2="255.0" marker-end="url(#ah)"/>
+<rect class="blk" x="204.0" y="176.0" width="92.0" height="28.0" rx="4"/>
+<text x="250.0" y="195.0" text-anchor="middle" class="small">300</text>
+<line class="arrow" x1="250.0" y1="225.0" x2="250.0" y2="205.0" marker-end="url(#ah)"/>
+<rect class="blk" x="215.0" y="126.0" width="70.0" height="28.0" rx="4"/>
+<text x="250.0" y="145.0" text-anchor="middle" class="small">128</text>
+<line class="arrow" x1="250.0" y1="175.0" x2="250.0" y2="155.0" marker-end="url(#ah)"/>
+<text x="250.0" y="400.0" text-anchor="middle" class="title">Q</text>
+<rect class="blk" x="395.0" y="346.0" width="150.0" height="28.0" rx="4"/>
+<text x="470.0" y="365.0" text-anchor="middle" class="small">500k</text>
+<rect class="blk-fixed" x="408.0" y="286.0" width="124.0" height="28.0" rx="4"/>
+<text x="470.0" y="305.0" text-anchor="middle" class="small">30k</text>
+<line class="arrow" x1="470.0" y1="345.0" x2="470.0" y2="315.0" marker-end="url(#ah)"/>
+<rect class="blk" x="424.0" y="226.0" width="92.0" height="28.0" rx="4"/>
+<text x="470.0" y="245.0" text-anchor="middle" class="small">300</text>
+<line class="arrow" x1="470.0" y1="285.0" x2="470.0" y2="255.0" marker-end="url(#ah)"/>
+<rect class="blk" x="424.0" y="176.0" width="92.0" height="28.0" rx="4"/>
+<text x="470.0" y="195.0" text-anchor="middle" class="small">300</text>
+<line class="arrow" x1="470.0" y1="225.0" x2="470.0" y2="205.0" marker-end="url(#ah)"/>
+<rect class="blk" x="435.0" y="126.0" width="70.0" height="28.0" rx="4"/>
+<text x="470.0" y="145.0" text-anchor="middle" class="small">128</text>
+<line class="arrow" x1="470.0" y1="175.0" x2="470.0" y2="155.0" marker-end="url(#ah)"/>
+<text x="470.0" y="400.0" text-anchor="middle" class="title">D⁺ (clicked)</text>
+<rect class="blk" x="597.0" y="334.0" width="150.0" height="28.0" rx="4"/>
+<rect class="blk" x="591.0" y="340.0" width="150.0" height="28.0" rx="4"/>
+<rect class="blk" x="585.0" y="346.0" width="150.0" height="28.0" rx="4"/>
+<text x="660.0" y="365.0" text-anchor="middle" class="small">500k</text>
+<rect class="blk" x="610.0" y="274.0" width="124.0" height="28.0" rx="4"/>
+<rect class="blk" x="604.0" y="280.0" width="124.0" height="28.0" rx="4"/>
+<rect class="blk-fixed" x="598.0" y="286.0" width="124.0" height="28.0" rx="4"/>
+<text x="660.0" y="305.0" text-anchor="middle" class="small">30k</text>
+<line class="arrow" x1="660.0" y1="345.0" x2="660.0" y2="315.0" marker-end="url(#ah)"/>
+<rect class="blk" x="626.0" y="214.0" width="92.0" height="28.0" rx="4"/>
+<rect class="blk" x="620.0" y="220.0" width="92.0" height="28.0" rx="4"/>
+<rect class="blk" x="614.0" y="226.0" width="92.0" height="28.0" rx="4"/>
+<text x="660.0" y="245.0" text-anchor="middle" class="small">300</text>
+<line class="arrow" x1="660.0" y1="285.0" x2="660.0" y2="255.0" marker-end="url(#ah)"/>
+<rect class="blk" x="626.0" y="164.0" width="92.0" height="28.0" rx="4"/>
+<rect class="blk" x="620.0" y="170.0" width="92.0" height="28.0" rx="4"/>
+<rect class="blk" x="614.0" y="176.0" width="92.0" height="28.0" rx="4"/>
+<text x="660.0" y="195.0" text-anchor="middle" class="small">300</text>
+<line class="arrow" x1="660.0" y1="225.0" x2="660.0" y2="205.0" marker-end="url(#ah)"/>
+<rect class="blk" x="637.0" y="114.0" width="70.0" height="28.0" rx="4"/>
+<rect class="blk" x="631.0" y="120.0" width="70.0" height="28.0" rx="4"/>
+<rect class="blk" x="625.0" y="126.0" width="70.0" height="28.0" rx="4"/>
+<text x="660.0" y="145.0" text-anchor="middle" class="small">128</text>
+<line class="arrow" x1="660.0" y1="175.0" x2="660.0" y2="155.0" marker-end="url(#ah)"/>
+<text x="660.0" y="400.0" text-anchor="middle" class="title">D⁻ × 4 (random)</text>
+<circle class="node" cx="470" cy="80" r="16"/>
+<text x="470.0" y="84.0" text-anchor="middle" class="small">cos</text>
+<line class="arrow" x1="470.0" y1="125.0" x2="470.0" y2="98.0" marker-end="url(#ah)"/>
+<line class="arrow" x1="285" y1="128" x2="456" y2="89"/>
+<text x="492.0" y="84.0" text-anchor="start" class="muted small">R(Q, D⁺)</text>
+<circle class="node" cx="660" cy="80" r="16"/>
+<text x="660.0" y="84.0" text-anchor="middle" class="small">cos</text>
+<line class="arrow" x1="660.0" y1="125.0" x2="660.0" y2="98.0" marker-end="url(#ah)"/>
+<line class="arrow" x1="285" y1="128" x2="646" y2="89"/>
+<text x="682.0" y="84.0" text-anchor="start" class="muted small">R(Q, D⁻ⱼ)</text>
+<rect class="soft" x="430.0" y="14.0" width="330.0" height="34.0" rx="6"/>
+<text x="595.0" y="36.0" text-anchor="middle" class="small">softmax over {D⁺, D⁻₁ … D⁻₄}  →  P(D⁺ | Q)</text>
+<line class="arrow" x1="470.0" y1="63.0" x2="470.0" y2="50.0" marker-end="url(#ah)"/>
+<line class="arrow" x1="660.0" y1="63.0" x2="660.0" y2="50.0" marker-end="url(#ah)"/>
+</svg>

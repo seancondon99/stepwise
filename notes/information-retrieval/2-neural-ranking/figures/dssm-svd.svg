@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 270" width="660" height="270" role="img" aria-label="SVD of the term-document matrix into U, Sigma and V transpose, keeping the top k concepts">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; fill: #1f2328; }
+  .muted { fill: #6b7280; }
+  .small { font-size: 12px; }
+  .title { font-weight: 600; }
+  .axis { stroke: #9ca3af; stroke-width: 1; fill: none; }
+  .grid { stroke: #ececea; stroke-width: 1; fill: none; }
+  .s1 { stroke: #2f6fdb; } .f1 { fill: #2f6fdb; }
+  .s2 { stroke: #d9822b; } .f2 { fill: #d9822b; }
+  .s3 { stroke: #2e9e6a; } .f3 { fill: #2e9e6a; }
+  .s4 { stroke: #b0398f; } .f4 { fill: #b0398f; }
+  .line { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+  .dash { stroke-dasharray: 6 5; }
+  .ref { stroke: #6b7280; stroke-width: 1.25; stroke-dasharray: 4 4; fill: none; }
+  .shade { fill: #d0453a; opacity: 0.08; }
+  .node { fill: #ffffff; stroke: #1f2328; stroke-width: 1.5; }
+  .hidden { fill: #e9effb; }
+  .arrow { stroke: #1f2328; stroke-width: 1.5; fill: none; }
+  .ahead { fill: #1f2328; }
+  .plate { fill: none; stroke: #9ca3af; stroke-width: 1.25; stroke-dasharray: 6 4; }
+  .legend-bg { fill: #fdfdfc; opacity: 0.9; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e6e3; }
+    .muted { fill: #9aa0a8; }
+    .axis { stroke: #6b7280; }
+    .grid { stroke: #2a2e34; }
+    .s1 { stroke: #7aa7ff; } .f1 { fill: #7aa7ff; }
+    .s2 { stroke: #f0a35e; } .f2 { fill: #f0a35e; }
+    .s3 { stroke: #5cc495; } .f3 { fill: #5cc495; }
+    .s4 { stroke: #e07cc4; } .f4 { fill: #e07cc4; }
+    .ref { stroke: #9aa0a8; }
+    .shade { fill: #ff6b5e; opacity: 0.1; }
+    .node { fill: #1d2025; stroke: #e6e6e3; }
+    .hidden { fill: #263450; }
+    .arrow { stroke: #e6e6e3; }
+    .ahead { fill: #e6e6e3; }
+    .legend-bg { fill: #16181c; }
+  }
+
+  .blk { fill: #ffffff; stroke: #1f2328; stroke-width: 1.4; }
+  .blk-k { fill: #2f6fdb; fill-opacity: 0.16; stroke: #2f6fdb; stroke-width: 1.4; }
+  .blk-fixed { fill: #ececea; stroke: #6b7280; stroke-width: 1.4; stroke-dasharray: 5 3; }
+  .chip { fill: #e9effb; stroke: #2f6fdb; stroke-width: 1.2; }
+  .chip-shared { fill: #2f6fdb; stroke: #2f6fdb; stroke-width: 1.2; }
+  .chip-shared-text { fill: #ffffff; font-weight: 600; }
+  .bar1 { fill: #2f6fdb; } .bar2 { fill: #d9822b; } .bar3 { fill: #2e9e6a; } .bar4 { fill: #b0398f; }
+  .zero { stroke: #9ca3af; stroke-width: 1; }
+  .soft { fill: #fdf3e8; stroke: #d9822b; stroke-width: 1.4; }
+  @media (prefers-color-scheme: dark) {
+    .blk { fill: #1d2025; stroke: #e6e6e3; }
+    .blk-k { fill: #7aa7ff; stroke: #7aa7ff; }
+    .blk-fixed { fill: #2a2e34; stroke: #9aa0a8; }
+    .chip { fill: #263450; stroke: #7aa7ff; }
+    .chip-shared { fill: #7aa7ff; stroke: #7aa7ff; }
+    .chip-shared-text { fill: #16181c; }
+    .bar1 { fill: #7aa7ff; } .bar2 { fill: #f0a35e; } .bar3 { fill: #5cc495; } .bar4 { fill: #e07cc4; }
+    .zero { stroke: #6b7280; }
+    .soft { fill: #3a2a1a; stroke: #f0a35e; }
+  }
+</style>
+<rect class="blk" x="20.0" y="40.0" width="150.0" height="190.0" rx="4"/>
+<text x="95.0" y="140.0" text-anchor="middle" class="title">A</text>
+<text x="95.0" y="250.0" text-anchor="middle" class="muted small">terms × docs</text>
+<text x="190.0" y="140.0" text-anchor="middle" class="title">=</text>
+<rect class="blk" x="210.0" y="40.0" width="120.0" height="190.0" rx="4"/>
+<rect class="blk-k" x="210.0" y="40.0" width="45.0" height="190.0" rx="0"/>
+<text x="270.0" y="140.0" text-anchor="middle" class="title">U</text>
+<text x="270.0" y="250.0" text-anchor="middle" class="muted small">term → concept</text>
+<rect class="blk" x="350.0" y="75.0" width="120.0" height="120.0" rx="4"/>
+<rect class="blk-k" x="350.0" y="75.0" width="45.0" height="45.0" rx="0"/>
+<circle class="f1" cx="360.0" cy="85.0" r="4.2"/>
+<circle class="f1" cx="384.0" cy="109.0" r="3.6"/>
+<circle class="f1" cx="408.0" cy="133.0" r="3.0"/>
+<circle class="f1" cx="432.0" cy="157.0" r="2.4"/>
+<circle class="f1" cx="456.0" cy="181.0" r="1.8"/>
+<text x="410.0" y="215.0" text-anchor="middle" class="muted small">concept strength</text>
+<text x="410.0" y="230.0" text-anchor="middle" class="muted small">σ₁ ≥ σ₂ ≥ …</text>
+<rect class="blk" x="490.0" y="75.0" width="150.0" height="120.0" rx="4"/>
+<rect class="blk-k" x="490.0" y="75.0" width="150.0" height="45.0" rx="0"/>
+<text x="565.0" y="150.0" text-anchor="middle" class="title">Vᵀ</text>
+<text x="565.0" y="215.0" text-anchor="middle" class="muted small">concept → doc</text>
+<text x="330.0" y="22.0" text-anchor="middle" class="small">keep the top k concepts (shaded):  A ≈ Uₖ Σₖ Vₖᵀ</text>
+</svg>

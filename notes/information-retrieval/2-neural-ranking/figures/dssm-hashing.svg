@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 172" width="700" height="172" role="img" aria-label="Word hashing: good and goods break into letter trigrams and share three of them">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; fill: #1f2328; }
+  .muted { fill: #6b7280; }
+  .small { font-size: 12px; }
+  .title { font-weight: 600; }
+  .axis { stroke: #9ca3af; stroke-width: 1; fill: none; }
+  .grid { stroke: #ececea; stroke-width: 1; fill: none; }
+  .s1 { stroke: #2f6fdb; } .f1 { fill: #2f6fdb; }
+  .s2 { stroke: #d9822b; } .f2 { fill: #d9822b; }
+  .s3 { stroke: #2e9e6a; } .f3 { fill: #2e9e6a; }
+  .s4 { stroke: #b0398f; } .f4 { fill: #b0398f; }
+  .line { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+  .dash { stroke-dasharray: 6 5; }
+  .ref { stroke: #6b7280; stroke-width: 1.25; stroke-dasharray: 4 4; fill: none; }
+  .shade { fill: #d0453a; opacity: 0.08; }
+  .node { fill: #ffffff; stroke: #1f2328; stroke-width: 1.5; }
+  .hidden { fill: #e9effb; }
+  .arrow { stroke: #1f2328; stroke-width: 1.5; fill: none; }
+  .ahead { fill: #1f2328; }
+  .plate { fill: none; stroke: #9ca3af; stroke-width: 1.25; stroke-dasharray: 6 4; }
+  .legend-bg { fill: #fdfdfc; opacity: 0.9; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e6e3; }
+    .muted { fill: #9aa0a8; }
+    .axis { stroke: #6b7280; }
+    .grid { stroke: #2a2e34; }
+    .s1 { stroke: #7aa7ff; } .f1 { fill: #7aa7ff; }
+    .s2 { stroke: #f0a35e; } .f2 { fill: #f0a35e; }
+    .s3 { stroke: #5cc495; } .f3 { fill: #5cc495; }
+    .s4 { stroke: #e07cc4; } .f4 { fill: #e07cc4; }
+    .ref { stroke: #9aa0a8; }
+    .shade { fill: #ff6b5e; opacity: 0.1; }
+    .node { fill: #1d2025; stroke: #e6e6e3; }
+    .hidden { fill: #263450; }
+    .arrow { stroke: #e6e6e3; }
+    .ahead { fill: #e6e6e3; }
+    .legend-bg { fill: #16181c; }
+  }
+
+  .blk { fill: #ffffff; stroke: #1f2328; stroke-width: 1.4; }
+  .blk-k { fill: #2f6fdb; fill-opacity: 0.16; stroke: #2f6fdb; stroke-width: 1.4; }
+  .blk-fixed { fill: #ececea; stroke: #6b7280; stroke-width: 1.4; stroke-dasharray: 5 3; }
+  .chip { fill: #e9effb; stroke: #2f6fdb; stroke-width: 1.2; }
+  .chip-shared { fill: #2f6fdb; stroke: #2f6fdb; stroke-width: 1.2; }
+  .chip-shared-text { fill: #ffffff; font-weight: 600; }
+  .bar1 { fill: #2f6fdb; } .bar2 { fill: #d9822b; } .bar3 { fill: #2e9e6a; } .bar4 { fill: #b0398f; }
+  .zero { stroke: #9ca3af; stroke-width: 1; }
+  .soft { fill: #fdf3e8; stroke: #d9822b; stroke-width: 1.4; }
+  @media (prefers-color-scheme: dark) {
+    .blk { fill: #1d2025; stroke: #e6e6e3; }
+    .blk-k { fill: #7aa7ff; stroke: #7aa7ff; }
+    .blk-fixed { fill: #2a2e34; stroke: #9aa0a8; }
+    .chip { fill: #263450; stroke: #7aa7ff; }
+    .chip-shared { fill: #7aa7ff; stroke: #7aa7ff; }
+    .chip-shared-text { fill: #16181c; }
+    .bar1 { fill: #7aa7ff; } .bar2 { fill: #f0a35e; } .bar3 { fill: #5cc495; } .bar4 { fill: #e07cc4; }
+    .zero { stroke: #6b7280; }
+    .soft { fill: #3a2a1a; stroke: #f0a35e; }
+  }
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text x="20.0" y="45.0" text-anchor="start" class="title">good</text>
+<line class="arrow" x1="80.0" y1="40.0" x2="118.0" y2="40.0" marker-end="url(#ah)"/>
+<text x="126.0" y="45.0" text-anchor="start" class="small">#good#</text>
+<line class="arrow" x1="186.0" y1="40.0" x2="224.0" y2="40.0" marker-end="url(#ah)"/>
+<rect class="chip-shared" x="236.0" y="27.0" width="52.0" height="26.0" rx="6"/>
+<text x="262.0" y="45.0" text-anchor="middle" class="small chip-shared-text">#go</text>
+<rect class="chip-shared" x="298.0" y="27.0" width="52.0" height="26.0" rx="6"/>
+<text x="324.0" y="45.0" text-anchor="middle" class="small chip-shared-text">goo</text>
+<rect class="chip-shared" x="360.0" y="27.0" width="52.0" height="26.0" rx="6"/>
+<text x="386.0" y="45.0" text-anchor="middle" class="small chip-shared-text">ood</text>
+<rect class="chip" x="422.0" y="27.0" width="52.0" height="26.0" rx="6"/>
+<text x="448.0" y="45.0" text-anchor="middle" class="small">od#</text>
+<text x="20.0" y="105.0" text-anchor="start" class="title">goods</text>
+<line class="arrow" x1="80.0" y1="100.0" x2="118.0" y2="100.0" marker-end="url(#ah)"/>
+<text x="126.0" y="105.0" text-anchor="start" class="small">#goods#</text>
+<line class="arrow" x1="186.0" y1="100.0" x2="224.0" y2="100.0" marker-end="url(#ah)"/>
+<rect class="chip-shared" x="236.0" y="87.0" width="52.0" height="26.0" rx="6"/>
+<text x="262.0" y="105.0" text-anchor="middle" class="small chip-shared-text">#go</text>
+<rect class="chip-shared" x="298.0" y="87.0" width="52.0" height="26.0" rx="6"/>
+<text x="324.0" y="105.0" text-anchor="middle" class="small chip-shared-text">goo</text>
+<rect class="chip-shared" x="360.0" y="87.0" width="52.0" height="26.0" rx="6"/>
+<text x="386.0" y="105.0" text-anchor="middle" class="small chip-shared-text">ood</text>
+<rect class="chip" x="422.0" y="87.0" width="52.0" height="26.0" rx="6"/>
+<text x="448.0" y="105.0" text-anchor="middle" class="small">ods</text>
+<rect class="chip" x="484.0" y="87.0" width="52.0" height="26.0" rx="6"/>
+<text x="510.0" y="105.0" text-anchor="middle" class="small">ds#</text>
+<text x="236.0" y="140.0" text-anchor="start" class="muted small">shared letter trigrams (3): morphological variants land close together</text>
+<text x="236.0" y="160.0" text-anchor="start" class="muted small">500k-word vocabulary → 30,621 trigrams, 22 collisions (0.0044%)</text>
+</svg>
