@@ -6,19 +6,6 @@
 
 ---
 
-## From LSA to DSSM
-
-Every model below compares a query and a document as two vectors. Each step changes how those vectors are learned:
-
-| step | how query and doc are compared | what it fixed | what was still missing |
-|---|---|---|---|
-| **keyword matching** (TF-IDF, BM25) | shared words | | different words for the same concept never match |
-| **LSA** | cosine in an SVD "concept space" | vocabulary mismatch | trained to explain word co-occurrence, with no notion of relevance |
-| **deep autoencoder** | cosine of a learned bottleneck | nonlinear concepts | trained to reconstruct text; vocabulary cut to ~2k words |
-| **DSSM** | cosine of two neural encoders | trained on clicks to rank; 500k-word vocabulary via word hashing | |
-
----
-
 ## The problem
 
 - In the early 2010s, most web search matched **keywords** between the query and the document. A concept written with different words ("auto loan" vs. "car financing") doesn't match.
