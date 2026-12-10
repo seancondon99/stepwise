@@ -26,11 +26,11 @@
             "path": "information-retrieval/1-foundations/04-unbiased-ltr"
           },
           {
-            "title": "Counterfactual LTR Framework (to read)",
+            "title": "Counterfactual LTR Framework",
             "path": "information-retrieval/1-foundations/04a-counterfactual-ltr-framework"
           },
           {
-            "title": "Unbiased LambdaMART (to read)",
+            "title": "Unbiased LambdaMART",
             "path": "information-retrieval/1-foundations/04b-unbiased-lambdamart"
           },
           {
@@ -49,9 +49,17 @@
             "path": "information-retrieval/2-neural-ranking/06-dssm"
           },
           {
+            "title": "DRMM",
+            "path": "information-retrieval/2-neural-ranking/06a-drmm"
+          },
+          {
             "num": 7,
             "title": "Passage Re-ranking with BERT",
             "path": "information-retrieval/2-neural-ranking/07-bert-reranking"
+          },
+          {
+            "title": "Sentence-BERT",
+            "path": "information-retrieval/2-neural-ranking/07a-sentence-bert"
           },
           {
             "num": 8,
