@@ -69,7 +69,8 @@
   // A ```derivation fenced block renders an aligned equation chain, one step per line:
   //   LHS & RHS || tag || note
   // `&` marks the alignment point; tag and note are optional. A note is short text shown to the
-  // right, or `[!ASSUMPTION] short title :: longer body` to render a chip that expands on click.
+  // right, or `[!ASSUMPTION] short title :: longer body` to render a chip that expands on click
+  // (optionally after some short text: `text; [!NOTE] title :: body`).
 
   let derivId = 0;
 
@@ -94,12 +95,15 @@
 
       let noteHtml = "";
       let more = "";
-      const m = /^\[!(\w+)\]\s*/.exec(note);
+      // A chip may follow some short text ("text; [!NOTE] title :: body"): show the text, then the chip.
+      const m = /\[!(\w+)\]\s*/.exec(note);
       if (m && CALLOUTS[m[1].toLowerCase()]) {
         const kind = m[1].toLowerCase();
-        const [title, body = ""] = note.slice(m[0].length).split(" :: ");
+        const prefix = note.slice(0, m.index).trim().replace(/[;,]$/, "").trim();
+        const [title, body = ""] = note.slice(m.index + m[0].length).split(" :: ");
         const id = "deriv-more-" + ++derivId;
         noteHtml =
+          (prefix ? `<div class="d-note-text">${marked.parseInline(prefix)}</div>` : "") +
           `<button type="button" class="d-chip callout-${kind}" aria-expanded="false" aria-controls="${id}">` +
           `<span class="d-chip-kind">${CALLOUTS[kind]}</span>` +
           (title.trim() ? `<span class="d-chip-title">${marked.parseInline(title.trim())}</span>` : "") +
@@ -113,7 +117,7 @@
         `<div class="d-lhs">${lhs.trim() ? renderMath("\\displaystyle " + lhs, false) : ""}</div>` +
           `<div class="d-rhs">${renderMath("\\displaystyle {}" + rhs, false)}</div>` +
           `<div class="d-note">${noteHtml}</div>` +
-          `<div class="d-tag">${tag.trim() ? "(" + tag.trim() + ")" : ""}</div>` +
+          `<div class="d-tag">${tag.trim() ? "(" + tag.trim().replace(/^\((.*)\)$/, "$1") + ")" : ""}</div>` +
           more
       );
     }

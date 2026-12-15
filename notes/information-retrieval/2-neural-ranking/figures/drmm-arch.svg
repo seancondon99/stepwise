@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="760" height="410" role="img" aria-label="DRMM for the query bitcoin news: each query term gets a matching histogram against the document, a shared feed-forward net turns it into a score, and IDF-based gates weight the scores into a sum">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; fill: #1f2328; }
+  .muted { fill: #6b7280; }
+  .small { font-size: 12px; }
+  .title { font-weight: 600; }
+  .axis { stroke: #9ca3af; stroke-width: 1; fill: none; }
+  .grid { stroke: #ececea; stroke-width: 1; fill: none; }
+  .s1 { stroke: #2f6fdb; } .f1 { fill: #2f6fdb; }
+  .s2 { stroke: #d9822b; } .f2 { fill: #d9822b; }
+  .s3 { stroke: #2e9e6a; } .f3 { fill: #2e9e6a; }
+  .s4 { stroke: #b0398f; } .f4 { fill: #b0398f; }
+  .line { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+  .dash { stroke-dasharray: 6 5; }
+  .ref { stroke: #6b7280; stroke-width: 1.25; stroke-dasharray: 4 4; fill: none; }
+  .shade { fill: #d0453a; opacity: 0.08; }
+  .node { fill: #ffffff; stroke: #1f2328; stroke-width: 1.5; }
+  .hidden { fill: #e9effb; }
+  .arrow { stroke: #1f2328; stroke-width: 1.5; fill: none; }
+  .ahead { fill: #1f2328; }
+  .plate { fill: none; stroke: #9ca3af; stroke-width: 1.25; stroke-dasharray: 6 4; }
+  .legend-bg { fill: #fdfdfc; opacity: 0.9; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e6e3; }
+    .muted { fill: #9aa0a8; }
+    .axis { stroke: #6b7280; }
+    .grid { stroke: #2a2e34; }
+    .s1 { stroke: #7aa7ff; } .f1 { fill: #7aa7ff; }
+    .s2 { stroke: #f0a35e; } .f2 { fill: #f0a35e; }
+    .s3 { stroke: #5cc495; } .f3 { fill: #5cc495; }
+    .s4 { stroke: #e07cc4; } .f4 { fill: #e07cc4; }
+    .ref { stroke: #9aa0a8; }
+    .shade { fill: #ff6b5e; opacity: 0.1; }
+    .node { fill: #1d2025; stroke: #e6e6e3; }
+    .hidden { fill: #263450; }
+    .arrow { stroke: #e6e6e3; }
+    .ahead { fill: #e6e6e3; }
+    .legend-bg { fill: #16181c; }
+  }
+
+  .blk { fill: #ffffff; stroke: #1f2328; stroke-width: 1.4; }
+  .net { fill: #e9effb; stroke: #2f6fdb; stroke-width: 1.4; }
+  .gate { fill: #fdf3e8; stroke: #d9822b; stroke-width: 1.4; }
+  .cell { stroke: #ffffff; stroke-width: 1.5; }
+  .b0 { fill: #9ca3af; } .b1 { fill: #b0398f; } .b2 { fill: #d9822b; } .b3 { fill: #2e9e6a; } .b4 { fill: #2f6fdb; }
+  .chip-text { fill: #ffffff; font-weight: 600; }
+  .link { stroke: #9ca3af; stroke-width: 1; fill: none; }
+  @media (prefers-color-scheme: dark) {
+    .blk { fill: #1d2025; stroke: #e6e6e3; }
+    .net { fill: #263450; stroke: #7aa7ff; }
+    .gate { fill: #3a2a1a; stroke: #f0a35e; }
+    .cell { stroke: #16181c; }
+    .b0 { fill: #6b7280; } .b1 { fill: #e07cc4; } .b2 { fill: #f0a35e; } .b3 { fill: #5cc495; } .b4 { fill: #7aa7ff; }
+    .chip-text { fill: #16181c; }
+    .link { stroke: #6b7280; }
+  }
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="blk" x="100.0" y="372.0" width="400.0" height="26.0" rx="6"/>
+<text x="300.0" y="390.0" text-anchor="middle" class="muted small">document terms</text>
+<rect class="b4" x="125.0" y="320.0" width="90.0" height="28.0" rx="6"/>
+<text x="170.0" y="339.0" text-anchor="middle" class="small chip-text">bitcoin</text>
+<circle class="node" cx="170" cy="292" r="12"/>
+<text x="170.0" y="296.0" text-anchor="middle" class="small">⊗</text>
+<line class="arrow" x1="170.0" y1="318.0" x2="170.0" y2="306.0" marker-end="url(#ah)"/>
+<line class="link" x1="180" y1="298" x2="230" y2="370"/>
+<rect class="b0" x="136.0" y="264.0" width="11.0" height="0.0" rx="1.5"/>
+<rect class="b1" x="150.0" y="253.0" width="11.0" height="11.0" rx="1.5"/>
+<rect class="b2" x="164.0" y="220.0" width="11.0" height="44.0" rx="1.5"/>
+<rect class="b3" x="178.0" y="242.0" width="11.0" height="22.0" rx="1.5"/>
+<rect class="b4" x="192.0" y="231.0" width="11.0" height="33.0" rx="1.5"/>
+<line class="axis" x1="133" x2="206" y1="264" y2="264"/>
+<line class="arrow" x1="170.0" y1="278.0" x2="170.0" y2="268.0" marker-end="url(#ah)"/>
+<rect class="net" x="115.0" y="150.0" width="110.0" height="44.0" rx="6"/>
+<text x="170.0" y="170.0" text-anchor="middle" class="small">feed-forward</text>
+<text x="170.0" y="186.0" text-anchor="middle" class="small">matching net</text>
+<line class="arrow" x1="170.0" y1="216.0" x2="170.0" y2="196.0" marker-end="url(#ah)"/>
+<circle class="node" cx="170" cy="112" r="16"/>
+<text x="170.0" y="116.0" text-anchor="middle" class="small">z₁</text>
+<line class="arrow" x1="170.0" y1="148.0" x2="170.0" y2="130.0" marker-end="url(#ah)"/>
+<line class="arrow" x1="182.0" y1="101.0" x2="278.0" y2="52.0" marker-end="url(#ah)"/>
+<rect class="b4" x="365.0" y="320.0" width="90.0" height="28.0" rx="6"/>
+<text x="410.0" y="339.0" text-anchor="middle" class="small chip-text">news</text>
+<circle class="node" cx="410" cy="292" r="12"/>
+<text x="410.0" y="296.0" text-anchor="middle" class="small">⊗</text>
+<line class="arrow" x1="410.0" y1="318.0" x2="410.0" y2="306.0" marker-end="url(#ah)"/>
+<line class="link" x1="420" y1="298" x2="470" y2="370"/>
+<rect class="b0" x="376.0" y="264.0" width="11.0" height="0.0" rx="1.5"/>
+<rect class="b1" x="390.0" y="246.4" width="11.0" height="17.6" rx="1.5"/>
+<rect class="b2" x="404.0" y="220.0" width="11.0" height="44.0" rx="1.5"/>
+<rect class="b3" x="418.0" y="246.4" width="11.0" height="17.6" rx="1.5"/>
+<rect class="b4" x="432.0" y="255.2" width="11.0" height="8.8" rx="1.5"/>
+<line class="axis" x1="373" x2="446" y1="264" y2="264"/>
+<line class="arrow" x1="410.0" y1="278.0" x2="410.0" y2="268.0" marker-end="url(#ah)"/>
+<rect class="net" x="355.0" y="150.0" width="110.0" height="44.0" rx="6"/>
+<text x="410.0" y="170.0" text-anchor="middle" class="small">feed-forward</text>
+<text x="410.0" y="186.0" text-anchor="middle" class="small">matching net</text>
+<line class="arrow" x1="410.0" y1="216.0" x2="410.0" y2="196.0" marker-end="url(#ah)"/>
+<circle class="node" cx="410" cy="112" r="16"/>
+<text x="410.0" y="116.0" text-anchor="middle" class="small">z₂</text>
+<line class="arrow" x1="410.0" y1="148.0" x2="410.0" y2="130.0" marker-end="url(#ah)"/>
+<line class="arrow" x1="422.0" y1="101.0" x2="302.0" y2="52.0" marker-end="url(#ah)"/>
+<text x="290.0" y="214.0" text-anchor="middle" class="muted small">same weights for every query term</text>
+<text x="118.0" y="250.0" text-anchor="end" class="muted small">histogram</text>
+<text x="118.0" y="290.0" text-anchor="end" class="muted small">cosine with</text>
+<text x="118.0" y="304.0" text-anchor="end" class="muted small">every doc term</text>
+<rect class="gate" x="560.0" y="150.0" width="170.0" height="94.0" rx="6"/>
+<text x="645.0" y="172.0" text-anchor="middle" class="small title">term gating</text>
+<text x="645.0" y="192.0" text-anchor="middle" class="small">gᵢ = softmaxᵢ(w · xᵢ)</text>
+<text x="645.0" y="216.0" text-anchor="middle" class="muted small">input xᵢ: each query term's</text>
+<text x="645.0" y="231.0" text-anchor="middle" class="muted small">IDF or term vector</text>
+<text x="142.0" y="80.0" text-anchor="end" class="muted small">g₁ (high IDF)</text>
+<text x="438.0" y="80.0" text-anchor="start" class="muted small">g₂ (low IDF)</text>
+<circle class="node" cx="290" cy="38" r="20"/>
+<text x="290.0" y="43.0" text-anchor="middle" class="title">Σ</text>
+<text x="318.0" y="24.0" text-anchor="start" class="small">s = Σᵢ gᵢ zᵢ</text>
+<line class="arrow" x1="560.0" y1="168.0" x2="309.0" y2="46.0" marker-end="url(#ah)"/>
+</svg>
