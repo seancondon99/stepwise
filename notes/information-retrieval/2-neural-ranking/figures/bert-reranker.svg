@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 386" width="760" height="386" role="img" aria-label="Cross-encoder: CLS, query tokens, SEP, passage tokens, SEP go through BERT together; the CLS output feeds a single layer that outputs the relevance probability">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; fill: #1f2328; }
+  .muted { fill: #6b7280; }
+  .small { font-size: 12px; }
+  .title { font-weight: 600; }
+  .axis { stroke: #9ca3af; stroke-width: 1; fill: none; }
+  .grid { stroke: #ececea; stroke-width: 1; fill: none; }
+  .s1 { stroke: #2f6fdb; } .f1 { fill: #2f6fdb; }
+  .s2 { stroke: #d9822b; } .f2 { fill: #d9822b; }
+  .s3 { stroke: #2e9e6a; } .f3 { fill: #2e9e6a; }
+  .s4 { stroke: #b0398f; } .f4 { fill: #b0398f; }
+  .line { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+  .dash { stroke-dasharray: 6 5; }
+  .ref { stroke: #6b7280; stroke-width: 1.25; stroke-dasharray: 4 4; fill: none; }
+  .shade { fill: #d0453a; opacity: 0.08; }
+  .node { fill: #ffffff; stroke: #1f2328; stroke-width: 1.5; }
+  .hidden { fill: #e9effb; }
+  .arrow { stroke: #1f2328; stroke-width: 1.5; fill: none; }
+  .ahead { fill: #1f2328; }
+  .plate { fill: none; stroke: #9ca3af; stroke-width: 1.25; stroke-dasharray: 6 4; }
+  .legend-bg { fill: #fdfdfc; opacity: 0.9; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e6e3; }
+    .muted { fill: #9aa0a8; }
+    .axis { stroke: #6b7280; }
+    .grid { stroke: #2a2e34; }
+    .s1 { stroke: #7aa7ff; } .f1 { fill: #7aa7ff; }
+    .s2 { stroke: #f0a35e; } .f2 { fill: #f0a35e; }
+    .s3 { stroke: #5cc495; } .f3 { fill: #5cc495; }
+    .s4 { stroke: #e07cc4; } .f4 { fill: #e07cc4; }
+    .ref { stroke: #9aa0a8; }
+    .shade { fill: #ff6b5e; opacity: 0.1; }
+    .node { fill: #1d2025; stroke: #e6e6e3; }
+    .hidden { fill: #263450; }
+    .arrow { stroke: #e6e6e3; }
+    .ahead { fill: #e6e6e3; }
+    .legend-bg { fill: #16181c; }
+  }
+
+  .blk { fill: #ffffff; stroke: #1f2328; stroke-width: 1.4; }
+  .net { fill: #e9effb; stroke: #2f6fdb; stroke-width: 1.4; }
+  .tq { fill: #2f6fdb; } .tp { fill: #d9822b; } .ts { fill: #6b7280; }
+  .tok-text { fill: #ffffff; font-weight: 600; }
+  .on-q { fill: #2f6fdb; } .on-p { fill: #d9822b; } .on-x { fill: #2e9e6a; }
+  .off { fill: #ececea; }
+  .stage { fill: #ffffff; stroke: #9ca3af; stroke-width: 1.3; }
+  .stage-hi { fill: #fdf3e8; stroke: #d9822b; stroke-width: 1.6; }
+  @media (prefers-color-scheme: dark) {
+    .blk { fill: #1d2025; stroke: #e6e6e3; }
+    .net { fill: #263450; stroke: #7aa7ff; }
+    .tq { fill: #7aa7ff; } .tp { fill: #f0a35e; } .ts { fill: #9aa0a8; }
+    .tok-text { fill: #16181c; }
+    .on-q { fill: #7aa7ff; } .on-p { fill: #f0a35e; } .on-x { fill: #5cc495; }
+    .off { fill: #2a2e34; }
+    .stage { fill: #1d2025; stroke: #6b7280; }
+    .stage-hi { fill: #3a2a1a; stroke: #f0a35e; }
+  }
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="ts" x="40.0" y="300.0" width="52.0" height="26.0" rx="5"/>
+<text x="66.0" y="317.0" text-anchor="middle" class="small tok-text">[CLS]</text>
+<rect class="tq" x="98.0" y="300.0" width="52.0" height="26.0" rx="5"/>
+<text x="124.0" y="317.0" text-anchor="middle" class="small tok-text">what</text>
+<rect class="tq" x="156.0" y="300.0" width="52.0" height="26.0" rx="5"/>
+<text x="182.0" y="317.0" text-anchor="middle" class="small tok-text">is</text>
+<rect class="tq" x="214.0" y="300.0" width="52.0" height="26.0" rx="5"/>
+<text x="240.0" y="317.0" text-anchor="middle" class="small tok-text">bm25</text>
+<rect class="ts" x="272.0" y="300.0" width="52.0" height="26.0" rx="5"/>
+<text x="298.0" y="317.0" text-anchor="middle" class="small tok-text">[SEP]</text>
+<rect class="tp" x="330.0" y="300.0" width="52.0" height="26.0" rx="5"/>
+<text x="356.0" y="317.0" text-anchor="middle" class="small tok-text">bm25</text>
+<rect class="tp" x="388.0" y="300.0" width="52.0" height="26.0" rx="5"/>
+<text x="414.0" y="317.0" text-anchor="middle" class="small tok-text">is</text>
+<rect class="tp" x="446.0" y="300.0" width="52.0" height="26.0" rx="5"/>
+<text x="472.0" y="317.0" text-anchor="middle" class="small tok-text">a</text>
+<rect class="tp" x="504.0" y="300.0" width="52.0" height="26.0" rx="5"/>
+<text x="530.0" y="317.0" text-anchor="middle" class="small tok-text">ranking</text>
+<rect class="tp" x="562.0" y="300.0" width="52.0" height="26.0" rx="5"/>
+<text x="588.0" y="317.0" text-anchor="middle" class="small tok-text">function</text>
+<rect class="tp" x="620.0" y="300.0" width="52.0" height="26.0" rx="5"/>
+<text x="646.0" y="317.0" text-anchor="middle" class="small tok-text">…</text>
+<rect class="ts" x="678.0" y="300.0" width="52.0" height="26.0" rx="5"/>
+<text x="704.0" y="317.0" text-anchor="middle" class="small tok-text">[SEP]</text>
+<line class="axis" x1="98" x2="266" y1="336" y2="336"/>
+<text x="182.0" y="352.0" text-anchor="middle" class="muted small">query (sentence A): ≤ 64 tokens</text>
+<line class="axis" x1="330" x2="672" y1="336" y2="336"/>
+<text x="501.0" y="352.0" text-anchor="middle" class="muted small">passage (sentence B)</text>
+<text x="388.0" y="372.0" text-anchor="middle" class="muted small">whole input ≤ 512 tokens</text>
+<rect class="net" x="34.0" y="150.0" width="702.0" height="110.0" rx="8"/>
+<text x="385.0" y="196.0" text-anchor="middle" class="small title">BERT-Large: 24 transformer layers</text>
+<text x="385.0" y="216.0" text-anchor="middle" class="muted small">every token attends to every other token, query and passage alike</text>
+<line class="arrow" x1="66.0" y1="298.0" x2="66.0" y2="262.0" marker-end="url(#ah)"/>
+<line class="arrow" x1="124.0" y1="298.0" x2="124.0" y2="262.0" marker-end="url(#ah)"/>
+<line class="arrow" x1="182.0" y1="298.0" x2="182.0" y2="262.0" marker-end="url(#ah)"/>
+<line class="arrow" x1="240.0" y1="298.0" x2="240.0" y2="262.0" marker-end="url(#ah)"/>
+<line class="arrow" x1="298.0" y1="298.0" x2="298.0" y2="262.0" marker-end="url(#ah)"/>
+<line class="arrow" x1="356.0" y1="298.0" x2="356.0" y2="262.0" marker-end="url(#ah)"/>
+<line class="arrow" x1="414.0" y1="298.0" x2="414.0" y2="262.0" marker-end="url(#ah)"/>
+<line class="arrow" x1="472.0" y1="298.0" x2="472.0" y2="262.0" marker-end="url(#ah)"/>
+<line class="arrow" x1="530.0" y1="298.0" x2="530.0" y2="262.0" marker-end="url(#ah)"/>
+<line class="arrow" x1="588.0" y1="298.0" x2="588.0" y2="262.0" marker-end="url(#ah)"/>
+<line class="arrow" x1="646.0" y1="298.0" x2="646.0" y2="262.0" marker-end="url(#ah)"/>
+<line class="arrow" x1="704.0" y1="298.0" x2="704.0" y2="262.0" marker-end="url(#ah)"/>
+<rect class="ts" x="42.0" y="104.0" width="48.0" height="24.0" rx="5"/>
+<text x="66.0" y="120.0" text-anchor="middle" class="small tok-text">h_CLS</text>
+<line class="arrow" x1="66.0" y1="148.0" x2="66.0" y2="130.0" marker-end="url(#ah)"/>
+<line class="arrow" x1="92.0" y1="116.0" x2="140.0" y2="116.0" marker-end="url(#ah)"/>
+<rect class="blk" x="142.0" y="100.0" width="220.0" height="32.0" rx="6"/>
+<text x="252.0" y="121.0" text-anchor="middle" class="small">single layer → sigmoid</text>
+<line class="arrow" x1="364.0" y1="116.0" x2="400.0" y2="116.0" marker-end="url(#ah)"/>
+<text x="406.0" y="121.0" text-anchor="start" class="small title">s = P(passage is relevant)</text>
+<text x="42.0" y="88.0" text-anchor="start" class="muted small">first output vector</text>
+</svg>
