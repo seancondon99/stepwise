@@ -66,6 +66,9 @@ z_i^{(l)} & = \tanh\big(W^{(l)} z_i^{(l-1)} + b^{(l)}\big), \quad l = 1, \dots, 
 s & = \sum_{i=1}^{M} g_i\, z_i^{(L)} || || final score: per-term scores, weighted by the **term gates** $g_i$
 ```
 
+> [!NOTE]
+> **What is word2vec?** A way to learn a dense vector (e.g. 300 numbers) for every word from unlabeled text (Mikolov et al., 2013). A shallow network is trained to predict a word from the words around it (CBOW), or the surrounding words from the word (skip-gram). Words used in similar contexts end up with similar vectors, so the cosine between "car" and "truck" is high and between "car" and "injunction" is near zero. That cosine is what DRMM's interactions measure. Each word gets **one** vector regardless of context, so "bank" means the same thing next to "river" and next to "account".
+
 ### Local interactions → matching histogram
 
 For one query term, the cosines with the document's terms are a list of $N$ numbers in $[-1, 1]$, and $N$ changes from document to document. A network needs a fixed-size input, so DRMM summarizes the list by **match strength**:
