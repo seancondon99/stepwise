@@ -4,10 +4,6 @@
 
 > **Why read it:** TIGER brings semantic IDs to recommendations. This is the current frontier of discussion in recsys.
 
-**Companion reading:**
-
-- Zhai et al. (Meta) — HSTU, Actions Speak Louder than Words (ICML 2024): scaling laws for sequential recommenders
-
 ---
 
 ## TL;DR

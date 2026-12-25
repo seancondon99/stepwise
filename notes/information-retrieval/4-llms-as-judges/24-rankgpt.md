@@ -4,10 +4,6 @@
 
 > **Why read it:** Listwise LLM reranking with sliding windows, then distilled into small models.
 
-**Companion reading:**
-
-- Pradeep et al. — RankZephyr (2023): the open-weight version
-
 ---
 
 ## TL;DR

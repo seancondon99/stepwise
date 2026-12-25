@@ -4,11 +4,6 @@
 
 > **Why read it:** The founding papers.
 
-**Companion reading:**
-
-- Borgeaud et al. — RETRO (ICML 2022)
-- Izacard et al. — Atlas (2023): retrieval as a substitute for parameters
-
 ---
 
 ## TL;DR

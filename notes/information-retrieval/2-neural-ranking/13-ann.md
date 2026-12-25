@@ -4,11 +4,6 @@
 
 > **Why read it:** Know the recall/latency/memory trade-offs, and what goes wrong with filtering and index freshness.
 
-**Companion reading:**
-
-- Guo et al. — ScaNN (ICML 2020): anisotropic quantization
-- Subramanya et al. — DiskANN (NeurIPS 2019)
-
 ---
 
 ## TL;DR

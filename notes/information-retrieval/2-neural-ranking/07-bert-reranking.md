@@ -4,10 +4,6 @@
 
 > **Why read it:** BERT as a cross-encoder re-ranker.
 
-**Companion reading:**
-
-- Nogueira et al. — Document Ranking with a Pretrained Sequence-to-Sequence Model (monoT5, 2020)
-
 ---
 
 ## Two advances that made it possible

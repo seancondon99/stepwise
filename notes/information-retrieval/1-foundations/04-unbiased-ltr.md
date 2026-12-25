@@ -4,10 +4,6 @@
 
 > **Why read it:** Reweight each click by 1/propensity.
 
-**Companion reading:**
-
-- Wang et al. (Google) — Position Bias Estimation for Unbiased Learning to Rank in Personal Search (WSDM 2018): estimating propensities without hurting users through randomization
-
 ---
 
 ## The IPS risk
@@ -36,7 +32,7 @@ Implicit feedback is cheap and plentiful, but heavily biased:
 | randomize what's shown (online / bandit LTR) | degrades results for **real users** while collecting data |
 
 > [!NOTE]
-> **Why do click models need repeated queries?** A click model explains clicks with a hidden relevance parameter per *(query, doc)* pair, e.g. the DBN in the companion reading. One impression gives one click or no-click, which can't tell "not looked at" from "not relevant". You need many impressions of the same pair, at different positions, to separate the two. Tail queries never get that many. IPS uses the click model differently: only to get a **per-position** propensity, shared across all queries. The ranker itself learns from features, so it generalizes to queries seen once.
+> **Why do click models need repeated queries?** A click model explains clicks with a hidden relevance parameter per *(query, doc)* pair, e.g. the DBN of Chapelle & Zhang, 2009. One impression gives one click or no-click, which can't tell "not looked at" from "not relevant". You need many impressions of the same pair, at different positions, to separate the two. Tail queries never get that many. IPS uses the click model differently: only to get a **per-position** propensity, shared across all queries. The ranker itself learns from features, so it generalizes to queries seen once.
 
 ---
 

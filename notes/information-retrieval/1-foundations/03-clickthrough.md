@@ -4,10 +4,6 @@
 
 > **Why read it:** Turning clicks into pairwise preferences.
 
-**Companion reading:**
-
-- Chapelle & Zhang — A Dynamic Bayesian Network Click Model for Web Search Ranking (WWW 2009): modeling examination versus attractiveness
-
 ---
 
 ## Clicks → pairwise preferences
@@ -122,7 +118,7 @@ P(\text{click the more relevant link} \mid \text{it's at rank } 2) & = 2 / 7 || 
 
 ## Open questions
 
-- These are hand-made rules. Can you model examination vs. attractiveness explicitly (click models, e.g. the DBN in the companion reading) and debias properly ([#4](04-unbiased-ltr.md))?
+- These are hand-made rules. Can you model examination vs. attractiveness explicitly (click models, e.g. the DBN click model of Chapelle & Zhang, 2009) and debias properly ([#4](04-unbiased-ltr.md))?
 - 34 undergrads, 10 questions, one 2005 results page. How much transfers to modern SERPs with ads, snippets, answer boxes and mobile?
 
 ---

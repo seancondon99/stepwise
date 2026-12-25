@@ -4,11 +4,6 @@
 
 > **Why read it:** Negatives make dense retrieval beat BM25.
 
-**Companion reading:**
-
-- Xiong et al. — ANCE (ICLR 2021)
-- Qu et al. — RocketQA (NAACL 2021)
-
 ---
 
 ## Big idea
@@ -115,8 +110,8 @@ Top-$k$ accuracy: the share of questions whose top $k$ retrieved passages contai
 
 ## Open questions
 
-- BM25 hard negatives come from a different retriever. Would negatives mined by the dense model itself, the passages it currently ranks too high, work better? (ANCE, companion reading)
-- Some "hard negatives" are probably relevant passages that just aren't labeled. How much do those false negatives hurt? (RocketQA, companion reading)
+- BM25 hard negatives come from a different retriever. Would negatives mined by the dense model itself, the passages it currently ranks too high, work better? (ANCE, Xiong et al., 2021)
+- Some "hard negatives" are probably relevant passages that just aren't labeled. How much do those false negatives hurt? (RocketQA, Qu et al., 2021)
 
 ---
 

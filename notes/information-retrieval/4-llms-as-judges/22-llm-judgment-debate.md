@@ -4,10 +4,6 @@
 
 > **Why read it:** UMBRELA is the open reproduction used in TREC RAG. Clarke & Dietz is the counterpoint. Being able to argue both sides beats knowing either one.
 
-**Companion reading:**
-
-- Soboroff — Don’t Use LLMs to Make Relevance Judgments
-
 ---
 
 ## TL;DR
