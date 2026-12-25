@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 310" width="700" height="310" role="img" aria-label="DPR: passages are encoded offline by E_P into a FAISS index; at query time E_Q encodes the question and the index returns the passages with the largest dot product">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; fill: #1f2328; }
+  .muted { fill: #6b7280; }
+  .small { font-size: 12px; }
+  .title { font-weight: 600; }
+  .axis { stroke: #9ca3af; stroke-width: 1; fill: none; }
+  .grid { stroke: #ececea; stroke-width: 1; fill: none; }
+  .s1 { stroke: #2f6fdb; } .f1 { fill: #2f6fdb; }
+  .s2 { stroke: #d9822b; } .f2 { fill: #d9822b; }
+  .s3 { stroke: #2e9e6a; } .f3 { fill: #2e9e6a; }
+  .s4 { stroke: #b0398f; } .f4 { fill: #b0398f; }
+  .line { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+  .dash { stroke-dasharray: 6 5; }
+  .ref { stroke: #6b7280; stroke-width: 1.25; stroke-dasharray: 4 4; fill: none; }
+  .shade { fill: #d0453a; opacity: 0.08; }
+  .node { fill: #ffffff; stroke: #1f2328; stroke-width: 1.5; }
+  .hidden { fill: #e9effb; }
+  .arrow { stroke: #1f2328; stroke-width: 1.5; fill: none; }
+  .ahead { fill: #1f2328; }
+  .plate { fill: none; stroke: #9ca3af; stroke-width: 1.25; stroke-dasharray: 6 4; }
+  .legend-bg { fill: #fdfdfc; opacity: 0.9; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e6e3; }
+    .muted { fill: #9aa0a8; }
+    .axis { stroke: #6b7280; }
+    .grid { stroke: #2a2e34; }
+    .s1 { stroke: #7aa7ff; } .f1 { fill: #7aa7ff; }
+    .s2 { stroke: #f0a35e; } .f2 { fill: #f0a35e; }
+    .s3 { stroke: #5cc495; } .f3 { fill: #5cc495; }
+    .s4 { stroke: #e07cc4; } .f4 { fill: #e07cc4; }
+    .ref { stroke: #9aa0a8; }
+    .shade { fill: #ff6b5e; opacity: 0.1; }
+    .node { fill: #1d2025; stroke: #e6e6e3; }
+    .hidden { fill: #263450; }
+    .arrow { stroke: #e6e6e3; }
+    .ahead { fill: #e6e6e3; }
+    .legend-bg { fill: #16181c; }
+  }
+
+  .blk { fill: #ffffff; stroke: #1f2328; stroke-width: 1.4; }
+  .net { fill: #e9effb; stroke: #2f6fdb; stroke-width: 1.4; }
+  .idx { fill: #fdf3e8; stroke: #d9822b; stroke-width: 1.4; }
+  .line-t { stroke: #9ca3af; stroke-width: 6; stroke-linecap: round; }
+  .line-q { stroke: #2f6fdb; stroke-width: 6; stroke-linecap: round; }
+  .pos { fill: #2e9e6a; } .neg { fill: #d0d4da; } .hard { fill: #d9822b; }
+  .cell-text { fill: #ffffff; font-weight: 600; }
+  .bar-a { fill: #9ca3af; } .bar-b { fill: #2f6fdb; } .bar-c { fill: #2e9e6a; }
+  @media (prefers-color-scheme: dark) {
+    .blk { fill: #1d2025; stroke: #e6e6e3; }
+    .net { fill: #263450; stroke: #7aa7ff; }
+    .idx { fill: #3a2a1a; stroke: #f0a35e; }
+    .line-t { stroke: #6b7280; }
+    .line-q { stroke: #7aa7ff; }
+    .pos { fill: #5cc495; } .neg { fill: #3a3f47; } .hard { fill: #f0a35e; }
+    .cell-text { fill: #16181c; }
+    .bar-a { fill: #6b7280; } .bar-b { fill: #7aa7ff; } .bar-c { fill: #5cc495; }
+  }
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text x="120.0" y="22.0" text-anchor="middle" class="muted small">offline</text>
+<rect class="blk" x="60.0" y="250.0" width="110.0" height="60.0" rx="5"/>
+<rect class="blk" x="68.0" y="242.0" width="110.0" height="60.0" rx="5"/>
+<rect class="blk" x="76.0" y="234.0" width="110.0" height="60.0" rx="5"/>
+<text x="125.0" y="278.0" text-anchor="middle" class="small">21M passages</text>
+<line class="arrow" x1="125.0" y1="232.0" x2="125.0" y2="196.0" marker-end="url(#ah)"/>
+<rect class="net" x="55.0" y="140.0" width="140.0" height="54.0" rx="8"/>
+<text x="125.0" y="164.0" text-anchor="middle" class="small title">E_P(·)</text>
+<text x="125.0" y="182.0" text-anchor="middle" class="muted small">BERT-base</text>
+<line class="arrow" x1="125.0" y1="138.0" x2="125.0" y2="104.0" marker-end="url(#ah)"/>
+<rect class="idx" x="45.0" y="50.0" width="160.0" height="52.0" rx="8"/>
+<text x="125.0" y="72.0" text-anchor="middle" class="small title">FAISS index</text>
+<text x="125.0" y="90.0" text-anchor="middle" class="muted small">768-d passage vectors</text>
+<text x="560.0" y="22.0" text-anchor="middle" class="muted small">at query time</text>
+<rect class="blk" x="490.0" y="256.0" width="140.0" height="40.0" rx="6"/>
+<text x="560.0" y="281.0" text-anchor="middle" class="small">question q</text>
+<line class="arrow" x1="560.0" y1="254.0" x2="560.0" y2="196.0" marker-end="url(#ah)"/>
+<rect class="net" x="490.0" y="140.0" width="140.0" height="54.0" rx="8"/>
+<text x="560.0" y="164.0" text-anchor="middle" class="small title">E_Q(·)</text>
+<text x="560.0" y="182.0" text-anchor="middle" class="muted small">a separate BERT-base</text>
+<line class="arrow" x1="560.0" y1="138.0" x2="560.0" y2="104.0" marker-end="url(#ah)"/>
+<rect class="blk" x="520.0" y="76.0" width="80.0" height="26.0" rx="5"/>
+<text x="560.0" y="94.0" text-anchor="middle" class="small title">v_q</text>
+<line class="arrow" x1="518.0" y1="89.0" x2="209.0" y2="80.0" marker-end="url(#ah)"/>
+<text x="362.0" y="72.0" text-anchor="middle" class="small">max inner product search</text>
+<text x="362.0" y="104.0" text-anchor="middle" class="muted small">top-k passages by  v_q · E_P(p)</text>
+</svg>

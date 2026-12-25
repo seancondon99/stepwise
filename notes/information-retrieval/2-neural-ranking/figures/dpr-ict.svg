@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 220" width="620" height="220" role="img" aria-label="Inverse cloze task: one sentence is removed from a passage; it becomes a pseudo-query and the rest of the passage its positive">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; fill: #1f2328; }
+  .muted { fill: #6b7280; }
+  .small { font-size: 12px; }
+  .title { font-weight: 600; }
+  .axis { stroke: #9ca3af; stroke-width: 1; fill: none; }
+  .grid { stroke: #ececea; stroke-width: 1; fill: none; }
+  .s1 { stroke: #2f6fdb; } .f1 { fill: #2f6fdb; }
+  .s2 { stroke: #d9822b; } .f2 { fill: #d9822b; }
+  .s3 { stroke: #2e9e6a; } .f3 { fill: #2e9e6a; }
+  .s4 { stroke: #b0398f; } .f4 { fill: #b0398f; }
+  .line { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+  .dash { stroke-dasharray: 6 5; }
+  .ref { stroke: #6b7280; stroke-width: 1.25; stroke-dasharray: 4 4; fill: none; }
+  .shade { fill: #d0453a; opacity: 0.08; }
+  .node { fill: #ffffff; stroke: #1f2328; stroke-width: 1.5; }
+  .hidden { fill: #e9effb; }
+  .arrow { stroke: #1f2328; stroke-width: 1.5; fill: none; }
+  .ahead { fill: #1f2328; }
+  .plate { fill: none; stroke: #9ca3af; stroke-width: 1.25; stroke-dasharray: 6 4; }
+  .legend-bg { fill: #fdfdfc; opacity: 0.9; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e6e3; }
+    .muted { fill: #9aa0a8; }
+    .axis { stroke: #6b7280; }
+    .grid { stroke: #2a2e34; }
+    .s1 { stroke: #7aa7ff; } .f1 { fill: #7aa7ff; }
+    .s2 { stroke: #f0a35e; } .f2 { fill: #f0a35e; }
+    .s3 { stroke: #5cc495; } .f3 { fill: #5cc495; }
+    .s4 { stroke: #e07cc4; } .f4 { fill: #e07cc4; }
+    .ref { stroke: #9aa0a8; }
+    .shade { fill: #ff6b5e; opacity: 0.1; }
+    .node { fill: #1d2025; stroke: #e6e6e3; }
+    .hidden { fill: #263450; }
+    .arrow { stroke: #e6e6e3; }
+    .ahead { fill: #e6e6e3; }
+    .legend-bg { fill: #16181c; }
+  }
+
+  .blk { fill: #ffffff; stroke: #1f2328; stroke-width: 1.4; }
+  .net { fill: #e9effb; stroke: #2f6fdb; stroke-width: 1.4; }
+  .idx { fill: #fdf3e8; stroke: #d9822b; stroke-width: 1.4; }
+  .line-t { stroke: #9ca3af; stroke-width: 6; stroke-linecap: round; }
+  .line-q { stroke: #2f6fdb; stroke-width: 6; stroke-linecap: round; }
+  .pos { fill: #2e9e6a; } .neg { fill: #d0d4da; } .hard { fill: #d9822b; }
+  .cell-text { fill: #ffffff; font-weight: 600; }
+  .bar-a { fill: #9ca3af; } .bar-b { fill: #2f6fdb; } .bar-c { fill: #2e9e6a; }
+  @media (prefers-color-scheme: dark) {
+    .blk { fill: #1d2025; stroke: #e6e6e3; }
+    .net { fill: #263450; stroke: #7aa7ff; }
+    .idx { fill: #3a2a1a; stroke: #f0a35e; }
+    .line-t { stroke: #6b7280; }
+    .line-q { stroke: #7aa7ff; }
+    .pos { fill: #5cc495; } .neg { fill: #3a3f47; } .hard { fill: #f0a35e; }
+    .cell-text { fill: #16181c; }
+    .bar-a { fill: #6b7280; } .bar-b { fill: #7aa7ff; } .bar-c { fill: #5cc495; }
+  }
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text x="20.0" y="22.0" text-anchor="start" class="muted small">a passage</text>
+<rect class="blk" x="20.0" y="32.0" width="220.0" height="150.0" rx="6"/>
+<line class="line-t" x1="36" x2="216" y1="54" y2="54"/>
+<line class="line-t" x1="36" x2="196" y1="76" y2="76"/>
+<line class="line-q" x1="36" x2="226" y1="98" y2="98"/>
+<line class="line-t" x1="36" x2="186" y1="120" y2="120"/>
+<line class="line-t" x1="36" x2="206" y1="142" y2="142"/>
+<line class="line-t" x1="36" x2="156" y1="164" y2="164"/>
+<line class="arrow" x1="250.0" y1="98.0" x2="330.0" y2="64.0" marker-end="url(#ah)"/>
+<line class="arrow" x1="250.0" y1="116.0" x2="330.0" y2="150.0" marker-end="url(#ah)"/>
+<text x="340.0" y="52.0" text-anchor="start" class="small title">pseudo-query</text>
+<line class="line-q" x1="340" x2="520" y1="70" y2="70"/>
+<text x="340.0" y="92.0" text-anchor="start" class="muted small">the removed sentence</text>
+<text x="340.0" y="132.0" text-anchor="start" class="small title">pseudo-positive passage</text>
+<line class="line-t" x1="340" x2="500" y1="150" y2="150"/>
+<line class="line-t" x1="340" x2="490" y1="164" y2="164"/>
+<line class="line-t" x1="340" x2="460" y1="178" y2="178"/>
+<text x="340.0" y="208.0" text-anchor="start" class="muted small">everything around it</text>
+</svg>

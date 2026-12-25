@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 284" width="760" height="284" role="img" aria-label="In-batch negatives: the similarity matrix between a batch's questions and passages has positives on the diagonal; every other question's positive is a negative, plus one shared BM25 hard negative per question">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; fill: #1f2328; }
+  .muted { fill: #6b7280; }
+  .small { font-size: 12px; }
+  .title { font-weight: 600; }
+  .axis { stroke: #9ca3af; stroke-width: 1; fill: none; }
+  .grid { stroke: #ececea; stroke-width: 1; fill: none; }
+  .s1 { stroke: #2f6fdb; } .f1 { fill: #2f6fdb; }
+  .s2 { stroke: #d9822b; } .f2 { fill: #d9822b; }
+  .s3 { stroke: #2e9e6a; } .f3 { fill: #2e9e6a; }
+  .s4 { stroke: #b0398f; } .f4 { fill: #b0398f; }
+  .line { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+  .dash { stroke-dasharray: 6 5; }
+  .ref { stroke: #6b7280; stroke-width: 1.25; stroke-dasharray: 4 4; fill: none; }
+  .shade { fill: #d0453a; opacity: 0.08; }
+  .node { fill: #ffffff; stroke: #1f2328; stroke-width: 1.5; }
+  .hidden { fill: #e9effb; }
+  .arrow { stroke: #1f2328; stroke-width: 1.5; fill: none; }
+  .ahead { fill: #1f2328; }
+  .plate { fill: none; stroke: #9ca3af; stroke-width: 1.25; stroke-dasharray: 6 4; }
+  .legend-bg { fill: #fdfdfc; opacity: 0.9; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e6e3; }
+    .muted { fill: #9aa0a8; }
+    .axis { stroke: #6b7280; }
+    .grid { stroke: #2a2e34; }
+    .s1 { stroke: #7aa7ff; } .f1 { fill: #7aa7ff; }
+    .s2 { stroke: #f0a35e; } .f2 { fill: #f0a35e; }
+    .s3 { stroke: #5cc495; } .f3 { fill: #5cc495; }
+    .s4 { stroke: #e07cc4; } .f4 { fill: #e07cc4; }
+    .ref { stroke: #9aa0a8; }
+    .shade { fill: #ff6b5e; opacity: 0.1; }
+    .node { fill: #1d2025; stroke: #e6e6e3; }
+    .hidden { fill: #263450; }
+    .arrow { stroke: #e6e6e3; }
+    .ahead { fill: #e6e6e3; }
+    .legend-bg { fill: #16181c; }
+  }
+
+  .blk { fill: #ffffff; stroke: #1f2328; stroke-width: 1.4; }
+  .net { fill: #e9effb; stroke: #2f6fdb; stroke-width: 1.4; }
+  .idx { fill: #fdf3e8; stroke: #d9822b; stroke-width: 1.4; }
+  .line-t { stroke: #9ca3af; stroke-width: 6; stroke-linecap: round; }
+  .line-q { stroke: #2f6fdb; stroke-width: 6; stroke-linecap: round; }
+  .pos { fill: #2e9e6a; } .neg { fill: #d0d4da; } .hard { fill: #d9822b; }
+  .cell-text { fill: #ffffff; font-weight: 600; }
+  .bar-a { fill: #9ca3af; } .bar-b { fill: #2f6fdb; } .bar-c { fill: #2e9e6a; }
+  @media (prefers-color-scheme: dark) {
+    .blk { fill: #1d2025; stroke: #e6e6e3; }
+    .net { fill: #263450; stroke: #7aa7ff; }
+    .idx { fill: #3a2a1a; stroke: #f0a35e; }
+    .line-t { stroke: #6b7280; }
+    .line-q { stroke: #7aa7ff; }
+    .pos { fill: #5cc495; } .neg { fill: #3a3f47; } .hard { fill: #f0a35e; }
+    .cell-text { fill: #16181c; }
+    .bar-a { fill: #6b7280; } .bar-b { fill: #7aa7ff; } .bar-c { fill: #5cc495; }
+  }
+</style>
+<text x="212.0" y="26.0" text-anchor="middle" class="muted small">positives of the batch's questions</text>
+<text x="414.0" y="26.0" text-anchor="middle" class="muted small">one BM25 negative per question</text>
+<text x="143.0" y="48.0" text-anchor="middle" class="small">p1⁺</text>
+<text x="345.0" y="48.0" text-anchor="middle" class="small">h1</text>
+<text x="189.0" y="48.0" text-anchor="middle" class="small">p2⁺</text>
+<text x="391.0" y="48.0" text-anchor="middle" class="small">h2</text>
+<text x="235.0" y="48.0" text-anchor="middle" class="small">p3⁺</text>
+<text x="437.0" y="48.0" text-anchor="middle" class="small">h3</text>
+<text x="281.0" y="48.0" text-anchor="middle" class="small">p4⁺</text>
+<text x="483.0" y="48.0" text-anchor="middle" class="small">h4</text>
+<text x="108.0" y="88.0" text-anchor="end" class="small">q1</text>
+<rect class="pos" x="122.0" y="62.0" width="42.0" height="42.0" rx="4"/>
+<text x="143.0" y="88.0" text-anchor="middle" class="small cell-text">+</text>
+<rect class="neg" x="168.0" y="62.0" width="42.0" height="42.0" rx="4"/>
+<rect class="neg" x="214.0" y="62.0" width="42.0" height="42.0" rx="4"/>
+<rect class="neg" x="260.0" y="62.0" width="42.0" height="42.0" rx="4"/>
+<rect class="hard" x="324.0" y="62.0" width="42.0" height="42.0" rx="4"/>
+<rect class="hard" x="370.0" y="62.0" width="42.0" height="42.0" rx="4"/>
+<rect class="hard" x="416.0" y="62.0" width="42.0" height="42.0" rx="4"/>
+<rect class="hard" x="462.0" y="62.0" width="42.0" height="42.0" rx="4"/>
+<text x="108.0" y="134.0" text-anchor="end" class="small">q2</text>
+<rect class="neg" x="122.0" y="108.0" width="42.0" height="42.0" rx="4"/>
+<rect class="pos" x="168.0" y="108.0" width="42.0" height="42.0" rx="4"/>
+<text x="189.0" y="134.0" text-anchor="middle" class="small cell-text">+</text>
+<rect class="neg" x="214.0" y="108.0" width="42.0" height="42.0" rx="4"/>
+<rect class="neg" x="260.0" y="108.0" width="42.0" height="42.0" rx="4"/>
+<rect class="hard" x="324.0" y="108.0" width="42.0" height="42.0" rx="4"/>
+<rect class="hard" x="370.0" y="108.0" width="42.0" height="42.0" rx="4"/>
+<rect class="hard" x="416.0" y="108.0" width="42.0" height="42.0" rx="4"/>
+<rect class="hard" x="462.0" y="108.0" width="42.0" height="42.0" rx="4"/>
+<text x="108.0" y="180.0" text-anchor="end" class="small">q3</text>
+<rect class="neg" x="122.0" y="154.0" width="42.0" height="42.0" rx="4"/>
+<rect class="neg" x="168.0" y="154.0" width="42.0" height="42.0" rx="4"/>
+<rect class="pos" x="214.0" y="154.0" width="42.0" height="42.0" rx="4"/>
+<text x="235.0" y="180.0" text-anchor="middle" class="small cell-text">+</text>
+<rect class="neg" x="260.0" y="154.0" width="42.0" height="42.0" rx="4"/>
+<rect class="hard" x="324.0" y="154.0" width="42.0" height="42.0" rx="4"/>
+<rect class="hard" x="370.0" y="154.0" width="42.0" height="42.0" rx="4"/>
+<rect class="hard" x="416.0" y="154.0" width="42.0" height="42.0" rx="4"/>
+<rect class="hard" x="462.0" y="154.0" width="42.0" height="42.0" rx="4"/>
+<text x="108.0" y="226.0" text-anchor="end" class="small">q4</text>
+<rect class="neg" x="122.0" y="200.0" width="42.0" height="42.0" rx="4"/>
+<rect class="neg" x="168.0" y="200.0" width="42.0" height="42.0" rx="4"/>
+<rect class="neg" x="214.0" y="200.0" width="42.0" height="42.0" rx="4"/>
+<rect class="pos" x="260.0" y="200.0" width="42.0" height="42.0" rx="4"/>
+<text x="281.0" y="226.0" text-anchor="middle" class="small cell-text">+</text>
+<rect class="hard" x="324.0" y="200.0" width="42.0" height="42.0" rx="4"/>
+<rect class="hard" x="370.0" y="200.0" width="42.0" height="42.0" rx="4"/>
+<rect class="hard" x="416.0" y="200.0" width="42.0" height="42.0" rx="4"/>
+<rect class="hard" x="462.0" y="200.0" width="42.0" height="42.0" rx="4"/>
+<rect class="pos" x="528.0" y="63.0" width="14.0" height="14.0" rx="3"/>
+<text x="550.0" y="74.0" text-anchor="start" class="small">positive (diagonal)</text>
+<rect class="neg" x="528.0" y="85.0" width="14.0" height="14.0" rx="3"/>
+<text x="550.0" y="96.0" text-anchor="start" class="small">in-batch negative: another</text>
+<text x="550.0" y="118.0" text-anchor="start" class="small">question's positive ("gold")</text>
+<rect class="hard" x="528.0" y="129.0" width="14.0" height="14.0" rx="3"/>
+<text x="550.0" y="140.0" text-anchor="start" class="small">BM25 hard negative,</text>
+<text x="550.0" y="162.0" text-anchor="start" class="small">shared by the whole batch</text>
+<text x="313.0" y="270.0" text-anchor="middle" class="muted small">S = Q Pᵀ : one row of scores per question, softmax across the row</text>
+</svg>
